@@ -1,24 +1,21 @@
 # OpenContexts contributions
 
-**Both proposed solutions were generated entirely by AI.** OpenAI Codex developed the arguments, wrote the papers and summaries, and produced the Lean proofs and Python checks. I asked Codex to look for counterexamples and to check each argument against the question as stated. I make no claim of independent human verification.
+**Both proposed solutions are entirely AI-generated.** I asked OpenAI Codex to look for solutions, try to find counterexamples and check the proofs against the questions as stated. Codex developed the arguments, wrote the papers and summaries, and produced the Lean proofs and Python checks. I make no claim of independent human verification.
 
-Each numbered folder corresponds to a problem on [OpenContexts](https://www.open-contexts.com/).
+## [45. A parity-oblivious task for a single qubit](45/)
 
-| Problem | Paper | Proof and checks |
-| --- | --- | --- |
-| [45 · Protocols powered by transformation contextuality](45/) | [A parity-oblivious task for a single qubit](45/OpenContexts45.pdf) | [Read online](45/Result.md) · [Lean](45/OpenContexts45.lean) · [Verification](45/Verification.md) |
-| [15 · Transformation contextuality in arbitrarily high dimensions](15/) | [A cyclic test for transformation contextuality in dimensions two and higher](15/OpenContexts15.pdf) | [Read online](15/Result.md) · [Lean](15/OpenContexts15.lean) · [Verification](15/Verification.md) |
+Alice is given a sign on one of the three axes $X,Y,Z$. Bob transforms the system she sends him. Charlie is asked about one axis. How is he to know whether to return Alice's sign or its opposite?
 
-## 45. What can one qubit do?
+A single stabilizer qubit suffices. The best probability of success in a noncontextual model is $5/6$. We give a classical model on eight states which attains this bound.
 
-Charlie is asked about $X$. Should he return the sign Alice was given for $X$, or the opposite of the sign she was given for $Z$? Both cases occur. We show how a single stabilizer qubit allows him to give the correct answer every time. The best a noncontextual model can do is $5/6$. [Summary](45/Summary.md)
+[Problem 45](https://www.open-contexts.com/problems/protocols-powered-by-transformation-contextuality) · [Summary](45/Summary.md) · [Paper](45/OpenContexts45.pdf) · [Read online](45/Result.md) · [Lean theorem](45/OpenContexts45.lean#L135) · [Verification](45/Verification.md)
 
-## 15. When do we need a qutrit?
+## [15. A cyclic test for transformation contextuality](15/)
 
-Two lists of three transformations have the same average. What can we learn about a label in a list by asking one of two questions? For the test in the paper, a qubit scores at most $2/3$ and a noncontextual model at most $3/4$. A qutrit scores about $0.829345$. The construction extends to every dimension from two upwards. [Remark 3.1](15/Result.md#the-role-of-the-transformations) explains which identities are removed in the second condition of the problem. [Summary](15/Summary.md)
+Suppose we have two lists of three transformations with the same average. How well can we recover a label if we change the required answer in just one of four comparisons? A qubit succeeds with probability at most $2/3$, a noncontextual model with probability at most $3/4$, and a qutrit with probability $(4+2\sqrt{3})/9$.
 
-## Checking a contribution
+The construction works for all $d\geq 2$. It uses condition (ii) with the preparation and measurement lists fixed. [Remark 3.1](15/Result.md#the-role-of-the-transformations) explains why the conclusion changes if we retain the mixture identities of the transformed states as preparations.
 
-Open the numbered folder and follow its README. Each folder is a separate Lean project with pinned dependencies. The verification notes explain the mathematical assumptions and which claims are formalized.
+[Problem 15](https://www.open-contexts.com/problems/transformation-contextuality-in-higher-dimensions) · [Summary](15/Summary.md) · [Paper](15/OpenContexts15.pdf) · [Read online](15/Result.md) · [Lean theorem](15/OpenContexts15.lean#L75) · [Verification](15/Verification.md)
 
-The [OpenContexts contribution guide](https://www.open-contexts.com/contribute) explains how to submit a result or comment on one.
+Each folder is a separate Lean project. The [instructions for 45](45/#checking-the-proof) and [instructions for 15](15/#checking-the-proof) explain how to reproduce the checks. Each paper is available in PDF, Markdown and LaTeX.

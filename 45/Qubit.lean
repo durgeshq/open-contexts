@@ -145,7 +145,7 @@ theorem eigenstate (i : Axis) (s : Bool) : signed i s * proj i s = proj i s := b
   unfold proj
   rw [Matrix.mul_smul, Matrix.mul_add, signed_sq, Matrix.mul_one, add_comm]
 
-/-- Both the measurement completeness and the unnormalised preparation identity. -/
+/-- Both the measurement completeness and the unnormalized preparation identity. -/
 theorem complete (i : Axis) : proj i false + proj i true = 1 := by
   simp only [proj, signed, Bool.false_eq_true, ite_false, ite_true]
   module

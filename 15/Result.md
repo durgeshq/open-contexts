@@ -1,10 +1,10 @@
 ## A cyclic test for transformation contextuality in dimensions two and higher
 
-**This proposed solution was generated entirely by AI.** OpenAI Codex developed the argument, wrote this account and produced the Lean proofs and Python checks. No independent human verification is claimed.
+**This proposed solution is entirely AI-generated.** OpenAI Codex developed the argument, wrote the paper and produced the Lean proofs and Python checks. No independent human verification is claimed.
 
-Suppose we have two lists of transformations $T_{0,a}$ and $T_{1,a}$, each indexed by $a=0,1,2$. We are told that the averages of the two lists are equal. Apply one of the transformations to a fixed state and make one of two measurements.
+Suppose we are given two lists of transformations, each labeled $0,1,2$. The two lists have the same average. We apply one of the six transformations to a fixed state and make one of two measurements. We choose both uniformly and independently. Can we recover the label?
 
-We would like both measurements to tell us $a$, with one exception. On the first list we ask the second measurement for $a-1$ modulo three. Thus the required answers are
+We would like both measurements to return the label $a$, with one exception. On the first list we ask $M_1$ for $a-1$ modulo three. Thus the required answers are
 
 $$
 \begin{array}{c|cc}
@@ -14,7 +14,7 @@ M_1&a-1&a
 \end{array}
 $$
 
-We shall see that a qutrit gives the correct answer with probability $(4+2\sqrt{3})/9$, whereas a noncontextual model can do no better than $3/4$ and a qubit can do no better than $2/3$.
+A qutrit gives the correct answer with probability $(4+2\sqrt{3})/9$. A qubit can do no better than $2/3$ and a noncontextual model can do no better than $3/4$. We shall see why it is useful to change just one entry.
 
 ### The general case
 
@@ -24,75 +24,75 @@ $$
 \frac1d\sum_a T_{i,a}=\frac1d\sum_a T_{0,a} \qquad (0\leq i<m).
 $$
 
-For $T_{i,a}$ ask either $M_i$ or $M_{i-1}$, with the subscript taken modulo $m$. In both cases the answer should be $a$, with just one exception. For $T_{0,a}$ and $M_{m-1}$ it should be $a-1$. Denote by $W$ the average probability of success on these $2md$ equally likely tests.
+For $T_{i,a}$ ask either $M_i$ or $M_{i-1}$, with subscripts taken modulo $m$. Ask for $a$ in both cases, except that for $T_{0,a}$ and $M_{m-1}$ we ask for $a-1$ modulo $d$. Let $W$ be the average probability of success on these $2md$ equally likely tests.
 
-**Proposition 1.1.** The inequality $W\leq 1-1/(2m)$ is a transformation-contextuality witness of dimension $d$ in the sense of [Problem 15](https://www.open-contexts.com/problems/transformation-contextuality-in-higher-dimensions).
+**Proposition 1.1.** The inequality $W\leq 1-1/(2m)$ is a witness of dimension $d$ for [Problem 15](https://www.open-contexts.com/problems/transformation-contextuality-in-higher-dimensions), with the lists of preparations and effects kept fixed in condition (ii). See Remark 3.1.
 
-**Proof.** Let $\mu_{i,a}$ be the distribution of the hidden state after applying $T_{i,a}$. The transformation identities hold for the stochastic maps in a noncontextual model. Applying the maps to the same input distribution gives $\frac1d\sum_a\mu_{i,a}=\mu$, independent of $i$. The individual $\mu_{i,a}$ need not agree.
+**Proof.** Let $\mu_{i,a}$ be the law of the hidden state after applying $T_{i,a}$. In a noncontextual model the identities hold for the stochastic maps. Applying them to the same input law gives $\frac1d\sum_a\mu_{i,a}=\mu$, independent of $i$.
 
-Fix an outgoing state $v$ and for each $i$ choose a label $a_i$. Measurement $M_0$ is asked for $a_0$ and $a_1$, and so on around the cycle. If both requests agree at every measurement, we have
+Fix an outgoing state $v$ and choose one label $a_i$ from each list. For $0\leq y<m-1$, measurement $M_y$ is asked for both $a_y$ and $a_{y+1}$. The last measurement is asked for $a_{m-1}$ and $a_0-1$. Agreement everywhere would give
 
 $$
 a_0=a_1=\cdots=a_{m-1}=a_0-1.
 $$
 
-This is impossible. At any measurement with two distinct requested answers the two error probabilities add to at least one. Indeed, the probabilities of the two answers add to at most one.
+This is impossible. On a measurement with two distinct requested answers the probabilities of these answers add to at most one. Hence the two errors add to at least one.
 
-Write $L_{i,a}(v)$ for the sum of the errors on the two questions about $T_{i,a}$. We may choose each $a_i$ to minimize its own summand. Thus $\sum_i\min_a L_{i,a}(v)\geq 1$, whence
+Write $L_{i,a}(v)$ for the sum of the errors on the two questions about $T_{i,a}$. As we may choose each $a_i$ separately, $\sum_i\min_a L_{i,a}(v)\geq 1$. Integrating gives
 
 $$
 2m(1-W)=\sum_i\frac1d\sum_a\int L_{i,a}\,d\mu_{i,a}
 \ \geq\ \int\sum_i\min_a L_{i,a}\,d\mu\ \geq\ 1.
 $$
 
-The bound is attained. Let $T_{i,a}$ write $a$ on a classical register and let every measurement read it. The uniform mixture always writes a uniform label. Only the last comparison fails.
+The bound is attained. Let $T_{i,a}$ write $a$ on a classical register and let every measurement read it. Averaging over any list writes a uniform label. Only the comparison of $T_{0,a}$ with $M_{m-1}$ fails.
 
 ### A quantum realization
 
-We first explain the choice of $m$. In dimension $k$, fix a transformation list and one of its two questions. Write $\rho_a$ for the output state and $E_b$ for the measurement effects. The correct answers are a permutation $\sigma$ of the $d$ outcomes. Since each $\rho_a$ is positive and has trace one, $\rho_a\leq I$. Hence
+We first explain the choice of $m$. In dimension $k$, fix a list and one of its two measurements. Write $\rho_a$ for the output state and $E_b$ for the measurement effects. The requested answers form a permutation $\sigma$ of the $d$ outcomes. As $\rho_a$ is positive and has trace one, $\rho_a\leq I$. Thus
 
 $$
 \frac1d\sum_a\operatorname{Tr}(E_{\sigma(a)}\rho_a)
 \leq\frac1d\sum_b\operatorname{Tr}(E_b)=\frac{k}{d}.
 $$
 
-To see the inequality, take an eigenbasis of $\rho_a$. Each diagonal entry of $E_{\sigma(a)}$ is nonnegative and is multiplied by an eigenvalue of $\rho_a$ lying between zero and one.
+Indeed, in an eigenbasis of $\rho_a$ each diagonal entry of $E_{\sigma(a)}$ is nonnegative and is multiplied by an eigenvalue of $\rho_a$ lying between zero and one.
 
-Averaging gives the same bound on $W$. If $k<d$, then $k/d\leq 1-1/d\leq 1-1/(2m)$, as $d\leq 2m$. Notice that this argument does not use the transformation identities.
+Averaging gives $W\leq k/d$. We chose $m$ so that $d\leq 2m$. Thus for $k<d$ we have $k/d\leq 1-1/d\leq 1-1/(2m)$. Notice that we have not used the transformation identities in this argument.
 
-**The construction.** For $t\in\mathbb R$, put
+**The construction.** For $t\in\mathbb R$ put
 
 $$
-|F_t\rangle=\frac1{\sqrt d}\sum_{j=0}^{d-1}e^{2\pi\mathrm{i}jt/d}|j\rangle,
-\qquad U_t|j\rangle=e^{2\pi\mathrm{i}jt/d}|j\rangle .
+|F_t\rangle=\frac1{\sqrt d}\sum_{j=0}^{d-1}e^{2\pi\mathrm{i}jt/d}|j\rangle,\qquad
+U_t|j\rangle=e^{2\pi\mathrm{i}jt/d}|j\rangle .
 $$
 
-Consider two consecutive Fourier vectors $|F_a\rangle$ and $|F_{a+1}\rangle$. We shall go from one to the other in $m$ steps, measuring halfway between successive steps. Put $c=1/(4m)$. This common offset just avoids including the identity gate.
+We go from $|F_a\rangle$ to $|F_{a+1}\rangle$ in $m$ equal steps in the parameter $t$. We put the measurement vectors at the midpoints of these steps. We translate all the parameters of the transformations and measurements by $c=1/(4m)$ to avoid the identity gate.
 
-Start with $|F_0\rangle$. For $T_{i,a}$ use conjugation by $U_{a+c+i/m}$. The resulting state is $|F_{a+c+i/m}\rangle$. For $M_y$ use the orthonormal basis
+Start with $|F_0\rangle$. For $T_{i,a}$ use conjugation by $U_{a+c+i/m}$. This gives $|F_{a+c+i/m}\rangle$. For $M_y$ use the orthonormal basis
 
 $$
 \left\{|F_{b+c+(y+1/2)/m}\rangle\ \middle|\ b\in\mathbb Z_d\right\}.
 $$
 
-Indeed, for each fixed offset the vectors are obtained from the Fourier basis by a common diagonal unitary.
+Indeed, for fixed $y$ we have applied the same diagonal unitary to all the vectors of the Fourier basis.
 
-**Checking the identities.** Apply the average of list $i$ to a matrix $A$. Its $(j,k)$ entry becomes
+**Checking the identities.** Apply the average of list $i$ to an arbitrary matrix $A$. Its $(j,k)$ entry becomes
 
 $$
 A_{jk}\,e^{2\pi\mathrm{i}(j-k)(c+i/m)/d}
 \frac1d\sum_{a=0}^{d-1}e^{2\pi\mathrm{i}(j-k)a/d}.
 $$
 
-This is $A_{jj}$ if $j=k$ and zero otherwise. Thus every list averages to the same dephasing channel on all inputs.
+For $j=k$ we get $A_{jj}$. For $j\ne k$ the sum of the roots of unity vanishes. Hence each list averages to the same dephasing channel.
 
-**Computing the score.** Subtract the label of the correct basis vector from the label of the output state. For $M_i$ the difference is $-1/(2m)$. For $M_{i-1}$ it is $1/(2m)$. On closing the cycle this follows from
+**Computing the score.** Subtract the parameter of the required basis vector from that of the output state. For $M_i$ the difference is $-1/(2m)$ and for $M_{i-1}$ it is $1/(2m)$. On closing the cycle the latter equality follows from
 
 $$
 a+c-\left(a-1+c+\frac{m-1+1/2}{m}\right)=\frac1{2m}.
 $$
 
-This calculation also covers $a=0$ since $F_{t+d}=F_t$. Put $x=\pi/(2m)$. Summing the geometric progression gives, on every test,
+This also covers $a=0$ since $F_{t+d}=F_t$. Put $x=\pi/(2m)$. Both signs give the same squared inner product. Summing the geometric progression gives
 
 $$
 W=\left|\frac1d\sum_{j=0}^{d-1}e^{2\mathrm{i}jx/d}\right|^2
@@ -101,27 +101,27 @@ W=\left|\frac1d\sum_{j=0}^{d-1}e^{2\mathrm{i}jx/d}\right|^2
 \geq 1-\frac{x^2}{3} > 1-\frac1{2m}.
 $$
 
-For the equality we used $|e^{2\mathrm{i}u}-1|=2|\sin u|$. For the inequalities, $d\sin(x/d)\leq x$ and $\sin x\geq x-x^3/6$. As $0<x\leq\pi/4$, we can square $1-x^2/6$ to get the stated lower bound. Finally $x^2/3<1/(2m)$ since $\pi^2<6m$. This proves condition (i).
+For the equality we used $|e^{2\mathrm{i}u}-1|=2|\sin u|$. As $0<x\leq\pi/4$, we have $0<d\sin(x/d)\leq x$ and $\sin x/x\geq 1-x^2/6>0$. Squaring the latter bound gives at least $1-x^2/3$. Finally $x^2/3<1/(2m)$ since $\pi^2<12\leq 6m$. This proves condition (i).
 
 ### The role of the transformations
 
-It remains to check condition (ii). Notice the quantifier in the question. On deleting the transformation identities we must give a noncontextual model for **every** violating table. We can in fact do this for every table.
+It remains to check condition (ii). Notice the quantifier in the question. After deleting the transformation identities we must give a noncontextual model for **every** violating table. In fact, we can do this for every table of conditional probabilities.
 
-Let $p(b\mid i,a,y)$ be a table of conditional probabilities. Take a classical register with $md$ possible values. Start it in a fixed state. For $T_{i,a}$ overwrite the register with $(i,a)$. On reading $(i,a)$, measurement $M_y$ returns $b$ with probability $p(b\mid i,a,y)$. The readouts are normalized, there is just one preparation, and the table is reproduced entry by entry.
+Let $p(b\mid i,a,y)$ be such a table. Take a classical register with $md$ possible values and start it in a fixed state. For $T_{i,a}$ overwrite the register with $(i,a)$. On reading $(i,a)$, the measurement $M_y$ returns $b$ with probability $p(b\mid i,a,y)$. There is just one preparation and the readouts are normalized. This reproduces the whole table, including the entries which do not occur in $W$.
 
-Why could we not have used this model in the first place? Averaging over $a$ now writes a uniformly chosen pair from list $i$. One can read off $i$ with certainty, contradicting the required equality of the mixtures. This proves (ii) and completes the proof of Proposition 1.1.
+Why could we not have used this model in the first place? Averaging over $a$ writes a uniformly chosen pair from list $i$. We can read off $i$ with certainty. The averages of the transformations are therefore different. This proves (ii) and completes the proof of Proposition 1.1.
 
-**Remark 3.1.** We have kept the lists in the question fixed when deleting the transformation identities. Suppose instead we make $T_{i,a}(\rho)$ a new preparation for each $(i,a)$ and require the $m$ averages of these preparations to remain equal. The same argument with the minimum of the errors applies to these new preparations. In that experiment the violating table is preparation contextual. The conclusion therefore depends on which identities one retains.
+**Remark 3.1.** Which preparations are retained? In (ii) we have deleted the identities among transformations and kept the single preparation with which we started. The background to the problem also mentions the induced prepare-and-measure experiments. Suppose we include each $T_{i,a}(\rho)$ as a preparation in its own right and retain the equality of their list averages. Then we still have the common law $\mu$ used in the proof of Proposition 1.1. The very same inequality holds for these preparations. Consequently every violating table is preparation contextual in this enlarged experiment. Our construction fails this stronger requirement.
 
 ### Returning to the example
 
-For $d=3$ we have $m=2$. Subtracting the common offset $c$, the two transformations with label $a$ give the vectors at $a$ and $a+1/2$. The first measurement tests $a+1/4$. The second tests $a+3/4$ on the second list. On the first list its correct answer is $a-1$, and hence it tests
+For $d=3$ we have $m=2$. Subtract the common offset $c$. The two lists give the vectors at $a$ and $a+1/2$. For each list the correct vector of $M_0$ is at $a+1/4$. For the second list the correct vector of $M_1$ is at $a+3/4$. For the first list its label is $a-1$ and hence the vector is at
 
 $$
 (a-1)+\frac34=a-\frac14.
 $$
 
-Thus in each case the distance between the two labels is $1/4$ modulo three. Substituting in the expression for $W$ gives
+For example, on $T_{0,0}$ the required outcome of $M_1$ is $2$. Thus in all four cases the two parameters differ by $1/4$ up to sign and modulo three. Substitution gives
 
 $$
 \frac23 < \frac34 <
@@ -129,8 +129,12 @@ $$
 =\frac{4+2\sqrt3}{9}\simeq 0.829345 .
 $$
 
-**Remark 4.1.** Dimension one is exceptional. There is only one normalized state and one channel on it. A single classical state with the scalar effects as response probabilities respects all the linear identities and reproduces every such experiment.
+**Remark 4.1.** Dimension one is exceptional. There is just one normalized state and one channel. A single classical state with the scalar effects as response probabilities respects all the linear identities and reproduces every such experiment.
+
+### Verification
+
+In the [Lean proof](https://github.com/durgeshq/open-contexts/tree/main/15), `CycleWitness.solution` states both conditions with explicit quantum channels and classical transition kernels. The theorem `retained_preparations` gives the bound in Remark 3.1. The qutrit calculation and the one-dimensional case are checked separately.
 
 ### Acknowledgements
 
-The problem is due to [Rafael Wagner](https://www.open-contexts.com/contribution/15). We use the framework of [Schmid, Baldijão, Selby, Sainz and Spekkens](https://quantum-journal.org/papers/q-2026-10-27-2250/). The choice of phases adapts the chained correlations of [Barrett, Kent and Pironio](https://arxiv.org/abs/quant-ph/0605182). Here the two lists of phases are implemented by transformations and measurements on one system.
+The question is due to [Rafael Wagner](https://www.open-contexts.com/contribution/15). We follow the framework of [Schmid, Baldijão, Selby, Sainz and Spekkens](https://quantum-journal.org/papers/q-2026-10-27-2250/). The choice of phases adapts the chained correlations of [Barrett, Kent and Pironio](https://arxiv.org/abs/quant-ph/0605182) to transformations and measurements on one system.

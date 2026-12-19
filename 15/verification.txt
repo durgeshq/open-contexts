@@ -1,38 +1,50 @@
 OpenContexts 15    |    19 December 2026
 
 Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-Local build with dependencies already cached, warnings treated as errors.
-Build completed successfully (5990 jobs).
+Fresh project build with warnings treated as errors.
+All nine cached dependency revisions matched lake-manifest.json.
+Build completed successfully (5994 jobs).
 
-'CycleWitness.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CycleWitness.edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CycleWitness.cyclic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CycleWitness.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CycleWitness.nc_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CycleWitness.dimension_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom reports for 37 named results
 'CycleWitness.Fourier.amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CycleWitness.Fourier.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CycleWitness.writer_table' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CycleWitness.propagated' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CycleWitness.observed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CycleWitness.Fourier.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CycleWitness.Fourier.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CycleWitness.Fourier.unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.Fourier.dephasing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleWitness.Fourier.input' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleWitness.Fourier.measurement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.Fourier.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleWitness.Fourier.output' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CycleWitness.Fourier.dephasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.Fourier.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.Fourier.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.Fourier.unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.OneDimension.classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.OneDimension.identities' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleWitness.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CycleWitness.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleWitness.common_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CycleWitness.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.cyclic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.deletion_kernels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.dimension_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.in_quantum_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.nc_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.observed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.propagated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.quantum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.quantum_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.qutrit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.retained_preparations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.score_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleWitness.stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleWitness.successes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CycleWitness.quantum_score' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CycleWitness.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.unitary_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleWitness.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.writer_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-All ten sequential kernel replays completed with exit code 0.
+Sequential kernel replay of 12 project modules, all with exit code 0
 replaying Cycle
 replaying Advantage
 replaying Dimension
@@ -42,9 +54,20 @@ replaying ClassicalModels
 replaying Phase
 replaying Waves
 replaying Construction
+replaying Channels
+replaying OneDimension
 replaying OpenContexts15
 
-Independent finite checks using Python and NumPy
+Lean export including dependencies, checked with verify_kernels.py
+Found all 37 requested theorems. Axioms in the export: Classical.choice, Quot.sound, propext
+leanchecker accepted the export.
+leanchecker-paranoid accepted the export.
+lean4lean accepted the export.
+nanoda_bin accepted the export.
+con-leche accepted the export.
+con-ron accepted the export.
+
+Python checks including the optional SciPy linear program
  d   m    (d-1)/d        NC          W
  2   2   0.5000000   0.7500000   0.8535534
  3   2   0.6666667   0.7500000   0.8293446
@@ -57,3 +80,8 @@ Independent finite checks using Python and NumPy
 32  16   0.9687500   0.9687500   0.9967945
 All scored entries, dephasing, writer and deletion checked for d = 2 to 32.
 Exhaustive label search and perturbed ranks checked for d = 2 to 8.
+d=2. Without the mixture identity: 1.000000000. With the common output law: 0.750000000.
+d=3. Without the mixture identity: 1.000000000. With the common output law: 0.750000000.
+d=4. Without the mixture identity: 1.000000000. With the common output law: 0.750000000.
+d=5. Without the mixture identity: 1.000000000. With the common output law: 0.833333333.
+d=6. Without the mixture identity: 1.000000000. With the common output law: 0.833333333.

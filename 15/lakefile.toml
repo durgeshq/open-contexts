@@ -9,4 +9,4 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "OpenContexts15"
-roots = ["Cycle","Advantage","Dimension","Game","Kernels","ClassicalModels","Phase","Waves","Construction","OpenContexts15"]
+roots = ["Cycle", "Advantage", "Dimension", "Game", "Kernels", "ClassicalModels", "Phase", "Waves", "Construction", "Channels", "OneDimension", "OpenContexts15"]

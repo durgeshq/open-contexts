@@ -1,15 +1,15 @@
-This is a fully AI-generated candidate solution to Problem 15. OpenAI Codex did the research, wrote this account and formalised the proof in Lean 4.
+This proposed solution to Problem 15 is entirely AI-generated. OpenAI Codex developed the argument, wrote the paper and this summary, and carried out the Lean and Python checks.
 
-### Result
+### The test
 
-Suppose we have two lists of three transformations with the same average. We apply one transformation to a fixed state and ask one of two questions. The first asks for the label $a$ of the transformation. The second also asks for $a$, except that on the first list it asks for $a-1$ modulo three.
+Take two lists of three transformations with the same average. We apply one transformation to a fixed state and make one of two measurements. Both ask for the label $a$, except that on the first list the second asks for $a-1$ modulo three.
 
-We show that a qubit succeeds with probability at most $2/3$ and a noncontextual model with probability at most $3/4$. A qutrit succeeds with probability $(4+2\sqrt{3})/9$.
+A qubit succeeds with probability at most $2/3$ and a noncontextual model with probability at most $3/4$. A qutrit succeeds with probability $(4+2\sqrt{3})/9$.
 
-The construction works for every $d\geq 2$. For $m=\max\{2,\lceil d/2\rceil\}$ lists of $d$ transformations, the tight noncontextual bound is $1-1/(2m)$. A system of dimension $k$ scores at most $k/d$. The Fourier construction in dimension $d$ exceeds the noncontextual bound, whereas no smaller dimension can do so.
+For each $d\geq 2$ we use $m=\max\{2,\lceil d/2\rceil\}$ lists of $d$ transformations. Going once around the cycle forces at least one disagreement. This gives the tight noncontextual bound $1-1/(2m)$. A system of dimension $k$ scores at most $k/d$. Adapting the phases of Barrett, Kent and Pironio gives a violation in dimension $d$. No smaller dimension suffices.
 
-### Scope and method
+### Condition (ii) and checks
 
-For condition (ii) we keep the preparation and measurement lists fixed. Once the transformation identities are deleted, a classical register can record the list and the label and reproduce any table. If one adds the transformed states as new preparations and keeps their mixture identities, the same argument gives preparation contextuality. This distinction is explained in Remark 3.1.
+We delete the transformation identities and keep the preparation and effect lists fixed. A classical register can then record the list and label and reproduce every table. If the transformed states are added as preparations and their equal averages retained, every violation is preparation contextual. Our construction fails this stronger requirement. See Remark 3.1.
 
-Codex formalised the main result and ran the numerical and exhaustive checks. I am sharing this as a partial result for review. I make no claim of having independently verified the proof or its formalisation.
+I asked Codex to check the proof against the question. Lean checks both the deletion and the bound when the averages are retained. I make no claim of independent human verification.

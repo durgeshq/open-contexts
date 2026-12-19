@@ -1,55 +1,57 @@
-# How the proof matches Problem 45
+# Checking the argument for Problem 45
 
-The [problem](https://www.open-contexts.com/problems/protocols-powered-by-transformation-contextuality) was posed by Roberto Baldijão, Lorenzo Catani and Ricardo Faleiro. The version checked here was dated 2 December 2026. [The paper](OpenContexts45.pdf) is self-contained. This note explains what is encoded in Lean and how to check the encoding against the problem.
+**The argument, paper and checks are entirely AI-generated.** OpenAI Codex carried out the work. The checks below make the proposed solution reproducible. Independent human review is still needed.
 
-## Where to start a human review
+[Problem statement](https://www.open-contexts.com/problems/protocols-powered-by-transformation-contextuality) · [Paper](OpenContexts45.pdf) · [Lean theorem](OpenContexts45.lean#L135-L145) · [Build instructions](README.md#checking-the-proof) · [Log](verification.txt)
 
-OpenAI Codex proposed the argument, wrote the paper and the code, and ran the checks. I asked it to look for counterexamples and to test the formalisation against the question. These checks do not give an independent human endorsement.
+We used the statement dated 2 December 2026. Two details matter. The referee may choose Charlie's question conditional on Alice's and Bob's inputs. The problem also permits hiding conditions on Alice's preparations. Both are used in this task.
 
-1. Compare the two tables with [the question and target](Bound.lean#L21-L34). Then check [the model](Bound.lean#L56-L65). In particular, `hideBit` equates the two **sums** for each incoming state. It does not identify individual gates.
-2. Compare [the classical success probability](Rules.lean#L16-L24) with [the Born probability and the comparison theorem](OpenContexts45.lean#L15-L29). Both expressions use exactly the same 48 inputs.
-3. Check [the matrices and gate order](Qubit.lean#L23-L43), [the channel identity](Qubit.lean#L178-L181) and [its extension to an ancilla](Qubit.lean#L202-L217). The gate acts on the qubit and the identity acts on the reference system.
-4. In [the eight-state strategy](Attainment.lean#L48-L74), locate the second sign change. Removing it makes the score one but breaks the channel identity.
+## Are the same rounds scored on the two sides?
 
-The [log](verification.txt) reports axiom dependencies for 16 named results. Lean checks the statements as encoded. The central question for a reader is whether the model and the two scores express the operational task described in the paper.
+Yes. [The scoring rule](Protocol.lean#L27-L61) gives $(i,s)$ probability $1/6$ and $(f,P)$ probability $1/8$, independently. It sums over the three possible questions. Only the question in the second table has nonzero weight. Extending the target to the other two questions has no effect on the score.
 
-## The game
+The [question and target](Bound.lean#L21-L34) use false for $+1$ and true for $-1$. The masks 00, 01, 10 and 11 stand for $I,X,Y,Z$ respectively. The two bits record sign changes on $X$ and $Y$. Their exclusive or records the sign change on $Z$. [The parity encoding](Protocol.lean#L18-L25) checks that using three fair bits and their parity gives the same eight labels for Bob.
 
-| Requirement | Where it enters |
-| --- | --- |
-| Independent inputs to Alice and Bob | Alice has six equally likely labels and Bob has eight. [Rules.lean](Rules.lean) defines the direct average of the 48 conditional success probabilities. The theorem `score_eq_win` shows that this is exactly the score used in the proof. |
-| A possibly conditional question and a fixed target | [Bound.lean](Bound.lean) defines `question` and `target`. The conditional distribution is concentrated on the question in the second table of the paper. Its target can be used unchanged on the other questions of probability zero. |
-| One system, no shared randomness | Alice chooses the input state from her preparation law. A stochastic kernel, given only that state and Bob's input, produces the output state. Charlie's response has just two arguments, the question and the output state. In the attaining strategy only Alice needs private randomness. |
-| Bob hides a binary function of his input | For either bit the Pauli is uniform. The two averages of the transformations must be equivalent as channels. In a noncontextual model this requires equality of the two averages of kernels at each input. This is `Model.hideBit` after multiplication by four. |
-| Permitted constraints on Alice | Hiding the two binary predicates in the paper gives one common average for all three axes. See `hide_two_predicates` in [Rules.lean](Rules.lean). The equation `Model.hideAxis` clears a common denominator of two. |
-| A stabilizer-only implementation | [Qubit.lean](Qubit.lean) uses the complex Pauli matrices and the normalized Hadamard. The lemmas `proj_valid`, `proj_sq`, `eigenstate` and `complete` check the preparations and measurements. The results `unitary` and `clifford` check the gates and their action on signed Paulis. |
-| Operational equivalence with a reference system | `twirl` holds on **every** complex two-by-two matrix. `ancilla` proves equality for the Kronecker product with the identity on an arbitrary finite index type. For any larger reference, testing between any two reference vectors reduces to the same two-by-two matrix identity. |
-| A theory-independent strict inequality | [Bound.lean](Bound.lean) proves `noncontextual_bound` with arbitrary measurable input and output spaces. [Attainment.lean](Attainment.lean) constructs the matching model. [OpenContexts45.lean](OpenContexts45.lean) compares the resulting scores with the qubit score. |
+Compare [the two behaviors](Protocol.lean#L90-L140). Charlie receives a question and the outgoing state. He has no access to the two earlier inputs. The theorems `Devices.score_eq` and `quantum_average` reduce the referee's score to the two averages over 48 rounds used in [the comparison](OpenContexts45.lean#L16-L32).
 
-## Conventions worth checking
+## Where does noncontextuality enter?
 
-The Boolean value false represents $+1$ and true represents $-1$. The masks 00, 01, 10 and 11 represent $I,X,Y,Z$, respectively. The mask records the signs on $X,Y$. The sign on $Z$ is their product, represented by exclusive or. On the Hadamard branch the $X$ and $Z$ questions are interchanged. Only the $Y$ sign is reversed.
+An ontological model represents preparation, transformation and measurement by a probability law, a stochastic kernel and response probabilities. It represents random mixtures by convex combinations. [Generalized noncontextuality](https://doi.org/10.1103/PhysRevA.71.052108) identifies the representations of operationally equivalent procedures. Applying this to the two preparation predicates and Bob's bit gives exactly the equalities used for the upper bound.
 
-The order matters. For example, $HX$ maps the positive $Z$ eigenstate to the negative $X$ eigenstate, whereas $XH$ maps it to the positive $X$ eigenstate. In the first expression $X$ acts first. Reversing the order spoils eight of the 48 scored rounds.
+[Devices.Hides](Protocol.lean#L79-L120) writes these equalities as conditional probabilities of measurable events. For example, given $i\ne X$, the axes $Y,Z$ are equally likely. Thus the two sides of Alice's first equality have weights $1/2$ and $1/4$ per signed input, respectively. The lemma [hide_two_predicates](Rules.lean#L70-L75) shows why the two predicates force a common sign average. Bob's two mixtures agree for **each incoming state**, after averaging over the four Paulis.
 
-For a general noncontextual strategy, the conditional probability of an answer is given by the preparation, the transition and the response in succession. Classical randomization is represented by convex mixing. These are the usual assumptions of a [generalized-noncontextual ontological model](https://doi.org/10.1103/PhysRevA.71.052108). Any further operational identities can only restrict the strategies used for the upper bound. To attain the bound, one can use the full classical theory of an eight-valued register. Its ordinary states, stochastic maps and effects represent all operational identities faithfully.
+This is the interpretation of operational equivalence used in the proof. Lean starts from the resulting equalities of conditional laws. The [model for the upper bound](Bound.lean#L56-L65) permits arbitrary measurable spaces, stochastic transitions and random responses. Further identities in an operational theory can only restrict this class. For the lower bound we can choose the full classical theory on eight states, with all preparations, stochastic maps and effects. Equality of the classical representations then respects every operational equivalence.
 
-## Three possible objections
+## Why is taking the minimum legitimate?
 
-**Do the two branches use the same Pauli or the same hidden state?** The pointwise inequality holds for every pair of Pauli labels. A lower bound common to all four first-branch labels can be integrated against the first mixture. Its complement can be integrated against the second mixture. Only the averaged kernels are identified. No equality between individual kernels is used.
+In [Lemma 3.1](Result.md#the-noncontextual-bound) the two Pauli labels $P,Q$ are arbitrary. The six errors obey $D_{0,P}(v)+D_{1,Q}(v)\geq 1$ for the same outgoing state $v$. Yet the two kernels assigning probabilities to $v$ may be different.
 
-**Does the proof assign a simultaneous value to three incompatible observables?** A triple of signs is used to index three possible inputs. Since the inequality holds for every triple, each sign can be chosen to minimize the corresponding loss. Only then are the three minima integrated against the common input law. No joint measurement or deterministic response is assumed.
+Choose $g(v)=\min_P D_{0,P}(v)$. We can integrate $g$ against each kernel in the first list and $1-g$ against each kernel in the second. Only now do we equate the averaged kernels. The function $1-g$ need not be positive. It is integrable and bounds the second loss from below. See [floor_ge and branches](Bound.lean#L129-L177).
 
-**Can Charlie learn the bit by combining the question with the system?** Each question has probability one third for either bit. Given the question and bit, the input axis is fixed, while the sign and Pauli remain independent and uniform. The averaged preparation and transformation are therefore independent of the bit. So is their composition.
+The resulting inequality holds for every choice of three signs. At a fixed input state we can choose the sign minimizing the loss for each axis separately. These are three possible inputs to Alice. No simultaneous measurement is assumed. The minima are over finite families of bounded measurable functions, so they are measurable and integrable. [The last averaging step](Bound.lean#L220-L264) uses the common preparation law.
 
-## What happens if one weakens the task?
+In the paper $L$ averages over the four Pauli labels. In Lean `loss` sums over them, so [`input_bound`](Bound.lean#L191-L196) gives a lower bound of four. The sum of the two preparation laws has mass two. This gives at least eight units of error in 48 rounds, hence at most $5/6$ success.
 
-- Removing Bob's equivalence lets the classical device omit its final sign change and win with certainty.
-- Removing the condition on Alice lets her send her entire input. The end of the paper constructs Bob's perfect response while keeping his mixtures equal.
-- Even hiding only one predicate of the form “is the axis $h$?” is insufficient. Alice records an omitted axis $k$ different from $h$ and her actual axis $i$. If $i=h$, she chooses uniformly between the other two axes. Otherwise the remaining axis is forced. She also sends a sign triple as in the attaining model. Averaging over the input sign makes the triple uniform, and the omitted axis is uniform on the two choices conditional on either truth value. Bob makes the extra sign change on the output corresponding to $k$. This preserves the parity of the triple and never changes the requested answer. The two averaged maps coincide on each input register. This construction uses one larger classical register, which the dimension-free comparison permits.
+## Does the qubit satisfy the constraints?
 
-## Reproduction and limits
+[Qubit.lean](Qubit.lean) uses the complex $2\times2$ Pauli matrices and the normalized Hadamard. The lemmas `proj_valid`, `proj_sq`, `eigenstate` and `complete` check the eigenprojectors and their sums. The lemmas `unitary` and `clifford` check the gates. [The full Born table](OpenContexts45.lean#L79-L90) includes both outcomes on the two questions of probability zero.
 
-The [build instructions](README.md) use the exact Lean toolchain and pinned Mathlib commit. The local build and declaration replay used that revision from an existing dependency cache. The listed theorems depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. [Verification output](verification.txt) also records a finite enumeration and an optional numerical linear program. The latter uses an eight-valued register on each side of the transformation. The theorem for arbitrary spaces is proved in Lean.
+The order matters. Acting on the positive $Z$ eigenstate, $HX$ gives the negative $X$ eigenstate, whereas $XH$ gives the positive one. Reversing the order gives eight incorrect answers in 48 rounds.
 
-The mathematical interpretation of the operational assumptions remains a matter for readers. Lean does not establish priority, independent human endorsement or acceptance by OpenContexts.
+The identity [twirl](Qubit.lean#L178-L190) holds on every complex matrix, including an off-diagonal block of a joint state. [ancilla](Qubit.lean#L196-L227) uses the Kronecker product of the gate with the identity on an arbitrary finite reference. [reference](OpenContexts45.lean#L34-L53) proves the entrywise formula with no restriction on the index set. For a general reference Hilbert space, take matrix elements between any two reference vectors. These determine the joint operator. This last interpretation is the usual operator argument.
+
+For either bit the question is a permutation of the input axis. In particular the question is uniform. The theorem [conditioned](OpenContexts45.lean#L59-L76) shows that even after fixing the question and the bit, the averaged qubit state is $I/2$.
+
+## What happens if we change the rules?
+
+- **Omit the last sign change in the eight-state strategy.** The score becomes one, but the two mixtures have disjoint supports. [The corrected strategy](Attainment.lean#L48-L83) makes them equal on every input and loses precisely when $f=1$ and $i=Z$.
+- **Remove Alice's conditions.** She can send her whole input. [The construction in the paper](Result.md#why-impose-the-condition-on-alice) then wins every round while hiding Bob's bit.
+- **Retain just one predicate, say $i=h$.** Alice can record an omitted axis $k$ distinct from both $h$ and $i$. If $i=h$, she chooses between the other two axes uniformly. Otherwise $k$ is forced. She also sends the sign triple of the eight-state strategy. Conditional on either truth value, $k$ is uniform on the same two axes and the sign triple is uniform and independent of $k$. Bob moves the extra sign change to the output corresponding to $k$. It restores the product without changing the answer. The two mixtures agree for every input register. This gives perfect play with a larger classical register.
+
+The [Python checks](check.py) test these changes. They also compute all 288 Born probabilities directly from matrices and check the channel identity on a matrix basis. The optional linear program optimizes a finite model with eight states on either side. These checks supplement the proof for arbitrary measurable spaces.
+
+## What the formal checks establish
+
+[ParityGame.solution](OpenContexts45.lean#L135-L145) gives the maximum of the stochastic scores, the score of the eight-state register and the score of the stabilizer protocol. [operational_supremum](OpenContexts45.lean#L147-L155) applies to any set of scores contained in those stochastic scores and containing the register's score. The two inclusions are justified above.
+
+The [verification log](verification.txt) records 32 named results and the replay of all six project modules. The [export script](../verify_kernels.py) also checks the selected theorems and their dependencies with six programs. These are checks of the formal statements. They cannot decide whether the physical interpretation is the intended one or whether the result has appeared elsewhere.

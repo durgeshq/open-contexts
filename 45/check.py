@@ -147,6 +147,57 @@ def specification():
     print('Removing the Y sign change makes perfect noncontextual play possible.')
 
 
+def matrices():
+    """Derive all answers independently from the matrices, including unasked axes.
+
+    Use 2 times each projector and the unnormalized Hadamard. Every complex
+    component is a small integer. We compare exactly, without a tolerance.
+    """
+    identity = (1, 0, 0, 1)
+    x, y, z = (0, 1, 1, 0), (0, -1j, 1j, 0), (1, 0, 0, -1)
+    paulis, axes = (identity, x, y, z), (x, y, z)
+    h = (1, 1, 1, -1)
+
+    def multiply(a, b):
+        return tuple(sum(a[2*i+k]*b[2*k+j] for k in BITS)
+                     for i, j in product(BITS, repeat=2))
+
+    def conjugate(g, a):
+        adjoint = tuple(g[j].conjugate() for j in (0, 2, 1, 3))
+        return multiply(multiply(g, a), adjoint)
+
+    def twice_projector(i, s):
+        return tuple(u + s*v for u, v in zip(identity, axes[i]))
+
+    # Test the channel identity on a basis of the full matrix space.
+    for j, f in product(range(4), BITS):
+        unit = tuple(int(k == j) for k in range(4))
+        gates = [multiply(h, p) if f else p for p in paulis]
+        images = [conjugate(g, unit) for g in gates]
+        trace = unit[0] + unit[3]
+        assert tuple(map(sum, zip(*images))) == tuple(2*(1+f)*trace*t for t in identity)
+
+    successes = 0
+    wrong_order = 0
+    for i, s, f, index in product(AXES, SIGNS, BITS, range(4)):
+        p = paulis[index]
+        a = twice_projector(i, s)
+        g = multiply(h, p) if f else p
+        out = conjugate(g, a)
+        denominator = 4*(1+f)
+        for j, b in product(AXES, SIGNS):
+            e = twice_projector(j, b)
+            t = multiply(e, out)
+            expected = (int(b == target(i, s, f, ROWS[index])) * denominator
+                        if j == question(i, f) else denominator // 2)
+            assert t[0] + t[3] == expected
+            successes += int(expected == denominator)
+        reversed_gate = multiply(p, h) if f else p
+        wrong_order += conjugate(reversed_gate, a) != out
+    assert successes == 48 and wrong_order == 8
+    print('All 288 Born probabilities match. Both gate averages depolarize all four matrix units.')
+
+
 def independent_lp():
     """Optimize using a finite response register and arbitrary stochastic transitions.
 
@@ -198,6 +249,7 @@ if __name__ == '__main__':
     parser.add_argument('--lp', action='store_true', help='also run the independent SciPy checks')
     args = parser.parse_args()
     specification()
+    matrices()
     algebra()
     classical()
     drop_axis_constraint()

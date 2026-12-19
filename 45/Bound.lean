@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Ring
 /-!
 The upper bound in OpenContexts 45.  No finiteness, discreteness or reference
 measure is assumed for the input or output hidden state space. The preparation
-and transformation equalities are unnormalised (both sides have equal mass).
+and transformation equalities are unnormalized (both sides have equal mass).
 False denotes +1, true denotes -1.  A pair of bits names a Pauli by the signs
 of its conjugation action on X and Y. Its sign on Z is their exclusive or.
 -/

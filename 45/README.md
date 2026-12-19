@@ -1,42 +1,53 @@
 # A parity-oblivious task for a single qubit
 
-**This proposed solution was generated entirely by AI.** OpenAI Codex developed the argument, wrote this account and produced the Lean proofs and Python checks. No independent human verification is claimed.
+**This proposed solution is entirely AI-generated.** OpenAI Codex developed the argument, wrote the paper and produced the Lean proofs and Python checks. No independent human verification is claimed.
 
-Roberto Baldijão, Lorenzo Catani and Ricardo Faleiro ask in [Problem 45](https://www.open-contexts.com/problems/protocols-powered-by-transformation-contextuality) whether the equivalence of Lillystone, Wallman and Emerson can be used to give a task in which a single stabilizer qubit outperforms every noncontextual model.
+In [Problem 45](https://www.open-contexts.com/problems/protocols-powered-by-transformation-contextuality), Roberto Baldijão, Lorenzo Catani and Ricardo Faleiro ask whether one can use the equivalence of Lillystone, Wallman and Emerson to give a task in which a stabilizer qubit outperforms every noncontextual model.
 
-[Summary](Summary.md) · [Read the paper](OpenContexts45.pdf) · [Read it in Markdown](Result.md) · [Check the main theorem](OpenContexts45.lean)
+[Summary](Summary.md) · [Paper](OpenContexts45.pdf) · [Read online](Result.md) · [LaTeX](Manuscript.tex) · [Lean theorem](OpenContexts45.lean#L135-L145)
 
-Suppose Charlie is asked about $X$. If Bob did nothing, Charlie should return the sign Alice was given for $X$. If Bob applied $X$ followed by a Hadamard, Charlie should return the opposite of the sign Alice was given for $Z$. How is Charlie to decide which answer to give?
+## What does Charlie have to do?
 
-He simply measures $X$ on the qubit he receives. We show how to choose the other questions so that the same prescription works in every case. The best a noncontextual model can do, in any dimension, is $5/6$. We give an eight-state model attaining the bound.
+Alice is given a sign on one of three axes. She sends a qubit to Bob who applies a Pauli and, possibly, a Hadamard. Charlie receives the qubit and a question from the referee.
 
-## What the proof uses
+Suppose Charlie is asked about $X$. If Alice was given $(X,+)$ and Bob did nothing, Charlie should answer $+$. If Alice was given $(Z,+)$ and Bob applied $X$ followed by $H$, Charlie should answer $-$. How does Charlie distinguish the two cases?
 
-- Alice's preparations have the same average over the two signs for all three axes.
-- Bob's uniform mixtures of transformations, with and without the Hadamard, are operationally equivalent, even in an experiment with an ancilla.
-- The referee can choose Charlie's question as a function of the other inputs. One system travels from Alice to Bob to Charlie, and the parties have no shared randomness.
+He measures $X$. In the first case he receives the positive $X$ eigenstate. In the second case he receives the negative one, since $HZH=X$ and $XZX=-Z$. The [two tables in the paper](Result.md#the-task) specify all 48 cases. Measuring the indicated Pauli always gives the right answer.
 
-The [statement and proof](Result.md) give the entire task, including the winning rule. The [verification notes](Verification.md) explain how the formal statements correspond to the problem.
+## Why is there a bound?
+
+Averaging over Alice's sign hides her axis. Averaging over Bob's Pauli hides whether he applied the Hadamard, even in an experiment with an ancilla. The referee can use Alice's axis and Bob's bit in choosing the question. Only one system passes between the parties and they share no randomness.
+
+The product of the three required signs changes when the Hadamard is included. Thus for any two Pauli labels, one on each side of the equivalence, some question requires opposite answers. [Lemma 3.1 and the two averages](Result.md#the-noncontextual-bound) turn this observation into the bound $5/6$. An [eight-state classical register](Result.md#attaining-the-bound) attains it.
 
 ## Checking the proof
 
-The files pin Lean 4.36.0 and Mathlib. From this directory, with Lean installed through elan, run
+[Verification notes](Verification.md) · [Recorded checks](verification.txt) · [The referee and the two hiding conditions](Protocol.lean) · [Main theorem](OpenContexts45.lean#L135-L145)
+
+The theorem `ParityGame.solution` gives the two scores. The theorem `operational_supremum` states the assumptions needed to pass from the stochastic models to the operational question.
+
+With Lean installed through elan, run the following from this directory. The project pins Lean 4.36.0 and the Mathlib revision.
 
 ```sh
 lake exe cache get
 lake --wfail build
-lake env leanchecker --verbose Bound Rules Attainment Qubit OpenContexts45
+for module in Bound Rules Attainment Qubit Protocol OpenContexts45
+do
+  lake env leanchecker --verbose "$module" || exit 1
+done
 ```
 
-The main theorem is `ParityGame.comparison`. It compares the average success probabilities of an arbitrary noncontextual model, an explicit model with eight states, and the qubit protocol. The statement about the channel with an ancilla is `ParityGame.Qubit.ancilla`.
+To check the exported theorems with the six programs bundled with this Lean release, run `lake env python3 ../verify_kernels.py`. The [script](../verify_kernels.py) checks the theorem names and axioms in the export before running the programs one at a time.
 
-The [finite checks](check.py) run with Python 3.10 or later. The second command adds a numerical linear program and requires SciPy and NumPy.
+The [finite checks](check.py) use Python 3.10 or later. The optional linear program also uses SciPy and NumPy.
 
 ```sh
 python3 check.py
 python3 check.py --lp
 ```
 
-## Attribution
+To typeset the paper, run `pdflatex Manuscript.tex` twice with a TeX Live installation that includes NewTX and Open Sans.
 
-This construction uses the observation of [Lillystone, Wallman and Emerson](https://doi.org/10.1103/PhysRevLett.122.140405) about Pauli and Hadamard conjugation and the framework of [Spekkens](https://doi.org/10.1103/PhysRevA.71.052108).
+## References
+
+The construction uses the observation of [Lillystone, Wallman and Emerson](https://doi.org/10.1103/PhysRevLett.122.140405) and [Spekkens' definition of noncontextuality](https://doi.org/10.1103/PhysRevA.71.052108).

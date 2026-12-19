@@ -1,6 +1,6 @@
 module
 
-public import Construction
+public import OneDimension
 
 @[expose] public section
 
@@ -68,6 +68,60 @@ theorem witness (d : ℕ) (hd : 2 ≤ d) :
   · unfold value
     rw [quantum_score hd hl, he]
     exact (threshold d hd).2
+
+/-- Conditions (i) and (ii), using explicit quantum channels for Q and
+    stochastic kernels on the register after deletion. We prove (ii)
+    for every table, without assuming a violation. -/
+theorem solution (d : ℕ) (hd : 2 ≤ d) :
+    (∀ {A : Type u} {B : Type v} [MeasurableSpace A] [MeasurableSpace B]
+      (M : Model A B d (last d)), value hd (observed (reduce M)) ≤ limit d) ∧
+    value hd (observed (reduce (writer d (last d)))) = limit d ∧
+    (∃ p, InQ d (last d) p ∧ limit d < value hd p) ∧
+    (∀ k : ℕ, k < d → ∀ p, InQ k (last d) p → value hd p ≤ limit d) ∧
+    (∀ p : Table (Fin d), Stochastic p (last d) → AfterDeletion p (last d)) := by
+  have h := witness.{u,v} d hd
+  have pos : 0 < d := by omega
+  refine ⟨h.1, h.2.1, ⟨experiment d (last d), in_quantum_set pos _, h.2.2.2.2.1⟩,
+    ?_, fun p hp => deletion_kernels pos p hp⟩
+  intro k hk p hp
+  exact (quantum_bound hd p hp).trans ((threshold d hd).1 k hk)
+
+/-- If one instead retains the common law of the composite preparations,
+    the cycle inequality still applies, even after discarding the gates. -/
+theorem retained_preparations {d : ℕ} (hd : 2 ≤ d)
+    {B : Type*} [MeasurableSpace B] (M : Data (Fin d) B) :
+    value hd (observed M) ≤ limit d := by
+  have : NeZero d := ⟨by omega⟩
+  have hm := (settings_spec d).1
+  have he : (last d:ℝ) + 1 = settings d := by
+    exact_mod_cast (show last d + 1 = settings d by unfold last; omega)
+  unfold value limit
+  rw [← he]
+  exact nc_limit M _ (free hd) _
+
+/-- The three-outcome example in the paper, with the shift 0 ↦ 2. -/
+theorem qutrit :
+    previous (d := 3) (by decide) 0 = 2 ∧ limit 3 = 3/4 ∧
+    value (d := 3) (by decide) (experiment 3 (last 3)) =
+      (4 + 2 * Real.sqrt 3) / 9 := by
+  refine ⟨by decide, by norm_num [limit, settings], ?_⟩
+  unfold value
+  rw [quantum_score (by decide) (by decide)]
+  have h : Real.sin (Real.pi / 12) ^ 2 = (2 - Real.sqrt 3) / 4 := by
+    have hc := Real.cos_two_mul' (Real.pi/12)
+    rw [show 2 * (Real.pi/12) = Real.pi/6 by ring, Real.cos_pi_div_six] at hc
+    linarith [Real.sin_sq_add_cos_sq (Real.pi / 12)]
+  have hs : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hn : 2 - Real.sqrt 3 ≠ 0 := by intro he; nlinarith
+  norm_num [ratio, last, settings]
+  rw [show Real.pi / 4 / 3 = Real.pi / 12 by ring, div_pow, mul_pow, h,
+      div_pow, Real.sq_sqrt (by norm_num)]
+  field_simp
+  nlinarith
+
+#print axioms solution
+#print axioms retained_preparations
+#print axioms qutrit
 
 #print axioms realization
 #print axioms witness

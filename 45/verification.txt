@@ -1,36 +1,65 @@
 OpenContexts 45    |    19 December 2026
 
 Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-Local build with the pinned dependencies already cached, warnings treated as errors.
-Build completed successfully (5476 jobs).
+Fresh project build with warnings treated as errors.
+All nine cached dependency revisions matched lake-manifest.json.
+Build completed successfully (5478 jobs).
 
-'ParityGame.noncontextual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ParityGame.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ParityGame.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom reports for 32 named results
+'ParityGame.Devices.score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ParityGame.Qubit.ancilla' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ParityGame.Qubit.unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ParityGame.Qubit.clifford' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ParityGame.Qubit.eigenstate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ParityGame.Qubit.proj_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ParityGame.Qubit.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ParityGame.Qubit.twirl' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ParityGame.Qubit.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.Qubit.eigenstate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ParityGame.Qubit.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ParityGame.score_eq_win' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ParityGame.hide_two_predicates' depends on axioms: [propext, Classical.choice, Quot.sound]
-'ParityGame.stabilizer_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.Qubit.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.Qubit.proj_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.Qubit.twirl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.Qubit.unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.ask_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.born_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ParityGame.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.conditioned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.device_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.finite_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.hide_two_predicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.hides_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.noncontextual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.operational_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.parity_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.quantum_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.question_involutive' does not depend on any axioms
+'ParityGame.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.score_eq_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.stabilizer_protocol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.stabilizer_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityGame.total_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Kernel replay completed with exit code 0.
-replaying OpenContexts45
-replaying Qubit
-replaying Attainment
-replaying Rules
+Sequential kernel replay of 6 project modules, all with exit code 0
 replaying Bound
+replaying Rules
+replaying Attainment
+replaying Qubit
+replaying Protocol
+replaying OpenContexts45
 
-Python checks, including the optional SciPy linear program
+Lean export including dependencies, checked with verify_kernels.py
+Found all 32 requested theorems. Axioms in the export: Classical.choice, Quot.sound, propext
+leanchecker accepted the export.
+leanchecker-paranoid accepted the export.
+lean4lean accepted the export.
+nanoda_bin accepted the export.
+con-leche accepted the export.
+con-ron accepted the export.
+
+Python checks including the optional SciPy linear program
 The tables match the code. Reversing the gate order loses 8 rounds out of 48.
 Removing the Y sign change makes perfect noncontextual play possible.
+All 288 Born probabilities match. Both gate averages depolarize all four matrix units.
 All 48 rounds. Each question appears 8 times per branch.
 Wins out of 6 in all 1024 deterministic comparisons: {1: 192, 3: 640, 5: 192}
 Classical strategy: 160/192 = 5/6. All 32 errors have i=Z and f=1.
