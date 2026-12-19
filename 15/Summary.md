@@ -2,46 +2,53 @@
 
 This proposed solution to Problem 15 is entirely AI-generated.
 
-For each $d\geq 2$ we give a noncontextuality inequality which can be violated in dimension $d$ and in no smaller dimension. For $d=3$, a qubit scores at most $2/3$, the noncontextual bound is $3/4$ and our qutrit scores $(4+2\sqrt{3})/9$. A single classical state suffices in dimension one.
+We give, for each $d\geq 2$, a noncontextuality inequality which can be violated in dimension $d$ and in no smaller dimension. In dimension one a single classical state suffices.
 
-For condition (ii) we delete the transformation identities and keep the preparation and effect lists fixed. Every conditional probability table then has a noncontextual model. If the transformed states are included as preparations and their equal averages retained, our construction fails this stronger test.
+For example, our inequality for $d=3$ is $W\leq 3/4$, $W$ being the probability of success. A qubit in fact satisfies the stronger inequality $W\leq 2/3$, whereas our qutrit gives $W=(4+2\sqrt{3})/9$.
+
+In condition (ii) we retain the single preparation and the given effects. Our examples fail the stronger requirement in Remark 3.1.
 
 ### Methods
 
-Take two lists of three transformations with the same average. Label the transformations in each list $0,1,2$. Apply one transformation to a fixed state and measure $M_0$ or $M_1$. Both ask for the label $a$, except that on the first list $M_1$ asks for $a-1$ modulo three. Thus for label $0$ on this list the required answers are $0$ and $2$.
+Consider two collections of transformations $T_{0,a}$ and $T_{1,a}$ ($a=0,1,2$) having the same average. On applying $T_{0,a}$ we would like the measurements $M_0$ and $M_1$ to give $a$ and $a-1$, respectively (modulo three). On applying $T_{1,a}$ we would like both to give $a$.
 
-In general take $m=\max\lbrace 2,\lceil d/2\rceil\rbrace$ lists of $d$ transformations with the same average. For $T_{i,a}$ in list $i$, ask $M_i$ or $M_{i-1}$, with subscripts modulo $m$. The answer is $a$ except for $T_{0,a}$ and $M_{m-1}$, when it is $a-1$ modulo $d$. Let $W$ be the average success probability on the $2md$ equally likely tests.
+Notice that for $T_{0,a}$ and $T_{1,b}$ the required answers agree for $M_0$ precisely when $a=b$ and for $M_1$ precisely when $a-1=b$.
 
-Why ask for $a-1$? Fix an outgoing hidden state and choose a label $a_i$ from each list. Agreement everywhere would give
+More generally, we have $m$ collections of $d$ transformations each, with
+
+$$
+\frac1d\sum_a T_{i,a}=\frac1d\sum_a T_{0,a}.
+$$
+
+The measurements associated with $T_{i,a}$ are $M_i$ and $M_{i-1}$ (subscripts taken modulo $m$). Both are to give $a$ except that $M_{m-1}$ on $T_{0,a}$ is to give $a-1$ modulo $d$. The $2md$ tests are equally likely. Choosing one label $a_i$ from each collection, agreement would force
 
 $$
 a_0=a_1=\cdots=a_{m-1}=a_0-1.
 $$
 
-Some measurement requires two distinct answers. The two error probabilities add to at least one. Since the labels were arbitrary, we may minimize the sum of errors on each list separately. Noncontextuality gives a common average distribution of hidden states. Integrating the minima gives $2m(1-W)\geq 1$. A register which stores and returns $a$ attains the bound.
+At a given hidden state the probabilities of two distinct outcomes of a measurement add to at most one. Thus the sum of the $2m$ errors is at least one. As the labels were arbitrary, we may minimize separately over each $a_i$. In a noncontextual model the collections induce the same average distribution of hidden states. Integrating the minima gives $2m(1-W)\geq 1$.
 
-Why this choice of $m$? Fix a list and one of its two measurements, with effects $E_b$. Each outcome is requested once as $a$ varies. In dimension $k$, each output state satisfies $\rho_a\leq I$. Averaging and using $k\lt d\leq 2m$ gives
+We attain the bound by simply recording $a$ and returning it. Had we recorded $(i,a)$, we could distinguish the collections even after averaging over $a$.
 
-$$
-W\leq \frac1d\sum_b\operatorname{Tr}(E_b)=\frac{k}{d}\leq 1-\frac1d\leq 1-\frac1{2m}.
-$$
+For a given collection and associated measurement, each outcome is required precisely once as $a$ varies. As each output state satisfies $\rho_a\leq I$, summing the traces of the effects gives $W\leq k/d$ in dimension $k$. Thus, taking $m=\max\lbrace 2,\lceil d/2\rceil\rbrace$, we have $W\leq 1-1/(2m)$ for $k\lt d$.
 
-We adapt the phases of Barrett, Kent and Pironio. Put $c=1/(4m)$ and write
+In dimension $d$ we adapt the phases of Barrett, Kent and Pironio. Writing
 
 $$
-|F_t\rangle=\frac1{\sqrt d}\sum_{j=0}^{d-1}e^{2\pi\mathrm{i}jt/d}|j\rangle.
+|F_t\rangle=\frac1{\sqrt d}\sum_{j=0}^{d-1}e^{2\pi\mathrm{i}jt/d}|j\rangle,
 $$
 
-Starting with $|F_0\rangle$, we apply a diagonal unitary to obtain $|F_{a+c+i/m}\rangle$. Averaging over $a$ cancels all off-diagonal entries, giving the same dephasing channel for each list. For outcome $b$ of $M_y$ use the vector $|F_{b+c+(y+1/2)/m}\rangle$. For each correct answer the parameters differ by $\pm 1/(2m)$ modulo $d$. Summing the geometric progression with $x=\pi/(2m)$ gives
+we take $|F_0\rangle$ as our preparation. For $T_{i,a}$ we use the diagonal unitary taking it to $|F_{a+c+i/m}\rangle$, where $c=1/(4m)$. Each collection averages to the dephasing channel. Increasing the parameter $a+c+i/m$ by $1/(2m)$ gives the basis for $M_i$. Thus, putting $x=\pi/(2m)$, we obtain
 
 $$
-W=\left(\frac{\sin x}{d\sin(x/d)}\right)^2
-\geq 1-\frac{x^2}{3}\gt 1-\frac1{2m}.
+W=\left(\frac{\sin x}{d\sin(x/d)}\right)^2\gt 1-\frac1{2m}.
 $$
 
-After deleting the transformation identities, $T_{i,a}$ writes $(i,a)$ on a register and $M_y$ returns $b$ with probability $p(b\mid i,a,y)$. This reproduces the entire table. Retaining the preparation identities in Remark 3.1 restores the common distribution above. Every violation is then preparation contextual.
+We now return to (ii). On removing the transformation identities we may record $(i,a)$. Taking $p(b\mid i,a,y)$ as the response of $M_y$ gives a noncontextual model for every table.
 
-I asked OpenAI Codex to check both conditions and look for counterexamples. Codex developed the proof, formalized it in Lean 4, checked dimensions 2 through 32 in Python and wrote the paper and this summary. I make no claim of independent human verification.
+If, however, we regard the transformed states as preparations in their own right and retain the equality of their averages, the same proof gives the inequality for these preparations. Every violation is then preparation contextual.
+
+OpenAI Codex developed the proof, formalized it in Lean 4, ran the Python checks and wrote the paper and this summary. I make no claim of independent human verification.
 
 ### Links
 
