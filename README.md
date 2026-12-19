@@ -1,6 +1,8 @@
 # OpenContexts contributions
 
-These are proposed solutions to problems on [OpenContexts](https://www.open-contexts.com/). Each folder contains the statement we address, a proof, the Lean sources and instructions for checking them.
+**Both proposed solutions were generated entirely by AI.** OpenAI Codex developed the arguments, wrote the papers and summaries, and produced the Lean proofs and Python checks. I asked Codex to look for counterexamples and to check each argument against the question as stated. I make no claim of independent human verification.
+
+Each numbered folder corresponds to a problem on [OpenContexts](https://www.open-contexts.com/).
 
 | Problem | Paper | Proof and checks |
 | --- | --- | --- |
@@ -9,14 +11,14 @@ These are proposed solutions to problems on [OpenContexts](https://www.open-cont
 
 ## 45. What can one qubit do?
 
-Charlie receives a system and a question about one of three signs. How can we use the fact that Bob's gate changes the product of the three signs if Charlie is asked for just one of them? The choice of question lets a qubit win every round. For a noncontextual model the best possible score is $5/6$.
+Charlie is asked about $X$. Should he return the sign Alice was given for $X$, or the opposite of the sign she was given for $Z$? Both cases occur. We show how a single stabilizer qubit allows him to give the correct answer every time. The best a noncontextual model can do is $5/6$. [Summary](45/Summary.md)
 
 ## 15. When do we need a qutrit?
 
-Two lists of three transformations have the same average. What can we learn about a label in a list by asking one of two questions? For the test in the paper, a qubit scores at most $2/3$ and a noncontextual model at most $3/4$. A qutrit scores about $0.829345$. The construction extends to every dimension from two upwards. [Remark 3.1](15/Result.md#the-role-of-the-transformations) explains exactly which identities are removed in the second condition of the problem.
+Two lists of three transformations have the same average. What can we learn about a label in a list by asking one of two questions? For the test in the paper, a qubit scores at most $2/3$ and a noncontextual model at most $3/4$. A qutrit scores about $0.829345$. The construction extends to every dimension from two upwards. [Remark 3.1](15/Result.md#the-role-of-the-transformations) explains which identities are removed in the second condition of the problem. [Summary](15/Summary.md)
 
 ## Checking a contribution
 
 Open the numbered folder and follow its README. Each folder is a separate Lean project with pinned dependencies. The verification notes explain the mathematical assumptions and which claims are formalized.
 
-AI was used to develop the arguments, write the manuscripts and produce the verification code. Each contribution includes a disclosure. The [OpenContexts review process](https://www.open-contexts.com/contribute) determines the status of a proposed solution.
+The [OpenContexts contribution guide](https://www.open-contexts.com/contribute) explains how to submit a result or comment on one.

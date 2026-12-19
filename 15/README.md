@@ -1,10 +1,12 @@
 # A cyclic test for transformation contextuality in dimensions two and higher
 
-A proposed solution to [OpenContexts Problem 15](https://www.open-contexts.com/problems/transformation-contextuality-in-higher-dimensions), posed by Rafael Wagner.
+**This proposed solution was generated entirely by AI.** OpenAI Codex developed the argument, wrote this account and produced the Lean proofs and Python checks. No independent human verification is claimed.
 
-[Read the paper](OpenContexts15.pdf) · [Read it in Markdown](Result.md) · [Check the main theorem](OpenContexts15.lean)
+In [Problem 15](https://www.open-contexts.com/problems/transformation-contextuality-in-higher-dimensions), Rafael Wagner asks whether a violation of a transformation noncontextuality inequality can witness the dimension of a quantum system.
 
-Suppose two lists of three transformations have the same average. A measurement is asked for the label of the transformation. A second measurement is asked for the same label, except that it should subtract one for the first list. How often can the measurements give the requested answers?
+[Summary](Summary.md) · [Read the paper](OpenContexts15.pdf) · [Read it in Markdown](Result.md) · [Check the main theorem](OpenContexts15.lean)
+
+Suppose we have two lists of transformations, each labelled $0,1,2$, and that the two lists have the same average. Apply one transformation to a fixed state. We now ask one of two questions. The first asks for the label $a$. The second asks for $a$ on the second list and $a-1$ modulo three on the first. How often can we give the right answer?
 
 | System or model | Success probability in this example |
 | --- | --- |
@@ -37,4 +39,4 @@ python3 check.py
 
 ## Attribution
 
-The phases adapt [Barrett, Kent and Pironio](https://arxiv.org/abs/quant-ph/0605182). The prepare-transform-measure framework is due to [Schmid and collaborators](https://quantum-journal.org/papers/q-2026-10-27-2250/). AI generated the mathematical argument, manuscript, Lean formalization and computational checks. The interpretation of the formal statement is open to human review.
+The phases adapt [Barrett, Kent and Pironio](https://arxiv.org/abs/quant-ph/0605182). The prepare-transform-measure framework is due to [Schmid and collaborators](https://quantum-journal.org/papers/q-2026-10-27-2250/).

@@ -1,10 +1,10 @@
 ## A parity-oblivious task for a single qubit
 
-Consider the three Pauli observables $X,Y,Z$. Conjugating these by a Pauli either leaves all three unchanged or changes the signs of precisely two of them. Conjugating them by the Hadamard, on the other hand, interchanges $X$ and $Z$ and changes the sign of $Y$.
+**This proposed solution was generated entirely by AI.** OpenAI Codex developed the argument, wrote this account and produced the Lean proofs and Python checks. No independent human verification is claimed.
 
-Suppose we are given a sign for each of $X,Y,Z$. In the first case the product of the three signs is preserved. In the second case it is reversed. This is the observation of [Lillystone, Wallman and Emerson](https://doi.org/10.1103/PhysRevLett.122.140405) that we shall use. The point is that Charlie will be asked for just **one** of the three signs.
+Conjugation by a Pauli changes either none or two of the signs of $X,Y,Z$. Conjugation by the Hadamard interchanges $X$ and $Z$ and changes the sign of $Y$. Thus the former preserves the product of the three signs and the latter reverses it. How can we use this observation of [Lillystone, Wallman and Emerson](https://doi.org/10.1103/PhysRevLett.122.140405) when Charlie is asked for only one sign?
 
-**Proposition.** The equivalence proposed in [Problem 45](https://www.open-contexts.com/problems/protocols-powered-by-transformation-contextuality) gives a task for which
+**Proposition.** For the equivalence in [Problem 45](https://www.open-contexts.com/problems/protocols-powered-by-transformation-contextuality) there is a task for which
 
 $$
 \omega_{\mathrm{NC}}=\frac56,\qquad \omega_{\mathrm{stab}}=1.
@@ -26,7 +26,7 @@ Z &-&-&+
 \end{array}
 $$
 
-Put $r=s\,a_i(P)$. Each entry of the following table is a pair $(z,t)$. The referee gives Charlie the question $z$ and accepts his answer precisely when it is $t$. This specifies the conditional distribution of $z$ and the winning rule on all 48 rounds.
+Put $r=s\,a_i(P)$. The entries below are pairs $(z,t)$. The referee asks Charlie about $z$ and accepts precisely the answer $t$. This specifies all 48 cases.
 
 $$
 \begin{array}{c|ccc}
@@ -36,7 +36,7 @@ f=1 &(Z,r)&(Y,-r)&(X,r)
 \end{array}
 $$
 
-**Example 1.1.** Suppose Charlie is asked about $X$. If Bob is given $(0,I)$, Alice must have been asked about $X$. If Bob is given $(1,X)$, Alice must have been asked about $Z$. In the first case Charlie should return Alice's sign, and in the second he should reverse it. Notice that he is told only $X$. Each question occurs with probability $1/3$ for either bit.
+**Example 1.1.** Suppose Charlie is asked about $X$. If Bob was given $(0,I)$, Alice was given $(X,s)$ and Charlie should return $s$. If Bob was given $(1,X)$, Alice was given $(Z,s)$ and Charlie should return $-s$. Notice that Charlie is asked the same question in both cases.
 
 We impose two requirements. Write $A_{i,s}$ for Alice's preparation and $T_{f,P}$ for Bob's transformation.
 
@@ -50,11 +50,11 @@ $$
 
 Write $B_i$ for the average over Alice's sign. Hiding the two binary predicates $i=X$ and $i=Y$ separately gives $B_X\simeq (B_Y+B_Z)/2$ and $B_Y\simeq (B_X+B_Z)/2$, which force all three averages to agree. Conversely, if these agree, both predicates are hidden.
 
-The second requirement says that no experiment on Bob's device, even with an ancilla, can reveal $f$ when $P$ is averaged out. The referee's choice of question is allowed to depend on both inputs.
+The second requirement hides $f$ when $P$ is averaged out, even in an experiment with an ancilla.
 
 ### A single qubit suffices
 
-Alice prepares the eigenstate of $\sigma_i$ with eigenvalue $s$, Bob applies $H^fP$, and Charlie measures $\sigma_z$. For each entry $(z,t)$ in the table we have
+Alice prepares the eigenstate of $\sigma_i$ with eigenvalue $s$. Bob applies $P$ and, if $f=1$, follows it by $H$. Charlie measures $\sigma_z$. For each entry $(z,t)$ of the table we have
 
 $$
 H^fP\,\frac{I+s\sigma_i}{2}\,P^\dagger (H^f)^\dagger
@@ -84,13 +84,13 @@ $$
 D_{0,P}(v)+D_{1,Q}(v)\geq 1 \quad\text{for every }P,Q.
 $$
 
-**Averaging over Bob's inputs.** The individual transformations can give different laws for $v$. Only their averages agree. Put $g(v)=\min_P D_{0,P}(v)$. Then $D_{0,P}(v)\geq g(v)$ and $D_{1,Q}(v)\geq 1-g(v)$. At any fixed $u$, the two sums of errors, each averaged over its Pauli label, therefore add to at least
+**Averaging over Bob's inputs.** Can we now integrate the preceding inequality? The difficulty is that $P$ and $Q$ may give different distributions of $v$. Put $g(v)=\min_P D_{0,P}(v)$. Since the inequality holds for every $P$, we have $D_{1,Q}(v)\geq 1-g(v)$ for each $Q$. Thus we have a lower bound on each side which is independent of the Pauli label. Averaging over the labels at a fixed $u$ gives a total error of at least
 
 $$
 \int g(v)K(dv\mid u)+\int(1-g(v))K(dv\mid u)=1.
 $$
 
-**Averaging over Alice's inputs.** Let $e_{i,s,f,P}(v)$ be the probability of an incorrect answer at $v$. For each $(i,s)$ put
+**Averaging over Alice's inputs.** Let $e_{i,s,f,P}(v)$ be the probability of an incorrect answer at $v$. For each $(i,s)$ we average over $P$ and sum over the two values of $f$. Put
 
 $$
 L_{i,s}(u)=\tfrac14\sum_{f,P}\int e_{i,s,f,P}(v)\,K_{f,P}(dv\mid u).
@@ -103,7 +103,7 @@ $$
 \geq\sum_i\int m_i(u)\,\mu(du)\geq 1.
 $$
 
-The factor six counts the three axes and the two values of $f$. Thus $\omega\leq 5/6$. The signs in Lemma 3.1 index Alice's possible inputs. We used no simultaneous assignment of values to Pauli observables.
+Thus $\omega\leq 5/6$. Notice that the three signs in Lemma 3.1 index three possible inputs to Alice. Nowhere did we assume that a hidden state assigns values to all three Pauli observables.
 
 ### Attaining the bound
 
@@ -121,7 +121,7 @@ Without it Alice could send $(i,s)$ itself. Bob could then send a triple chosen 
 
 ### A remark on Charlie's question
 
-Does the referee give away Bob's bit by choosing the question as above? Fix his question $z$. For each value of $f$ there is precisely one possible input axis $i$. Averaging over $s$ gives the same preparation $B_i$ in either case. Averaging over $P$ then gives the same transformation. Thus even the system together with the question gives Charlie no information about $f$.
+Does the referee give away Bob's bit by choosing the question as above? The rules of the problem allow the question to depend on both inputs. Each question $z$ occurs with probability $1/3$ for either bit. Given $z$ and $f$ there is precisely one possible input axis $i$. Averaging over $s$ gives the same preparation $B_i$ in either case. Averaging over $P$ then gives the same transformation. Thus even the system together with the question gives Charlie no information about $f$.
 
 ### Acknowledgements
 

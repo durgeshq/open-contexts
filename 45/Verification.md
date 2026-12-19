@@ -2,6 +2,17 @@
 
 The [problem](https://www.open-contexts.com/problems/protocols-powered-by-transformation-contextuality) was posed by Roberto Baldijão, Lorenzo Catani and Ricardo Faleiro. The version checked here was dated 2 December 2026. [The paper](OpenContexts45.pdf) is self-contained. This note explains what is encoded in Lean and how to check the encoding against the problem.
 
+## Where to start a human review
+
+OpenAI Codex proposed the argument, wrote the paper and the code, and ran the checks. I asked it to look for counterexamples and to test the formalisation against the question. These checks do not give an independent human endorsement.
+
+1. Compare the two tables with [the question and target](Bound.lean#L21-L34). Then check [the model](Bound.lean#L56-L65). In particular, `hideBit` equates the two **sums** for each incoming state. It does not identify individual gates.
+2. Compare [the classical success probability](Rules.lean#L16-L24) with [the Born probability and the comparison theorem](OpenContexts45.lean#L15-L29). Both expressions use exactly the same 48 inputs.
+3. Check [the matrices and gate order](Qubit.lean#L23-L43), [the channel identity](Qubit.lean#L178-L181) and [its extension to an ancilla](Qubit.lean#L202-L217). The gate acts on the qubit and the identity acts on the reference system.
+4. In [the eight-state strategy](Attainment.lean#L48-L74), locate the second sign change. Removing it makes the score one but breaks the channel identity.
+
+The [log](verification.txt) reports axiom dependencies for 16 named results. Lean checks the statements as encoded. The central question for a reader is whether the model and the two scores express the operational task described in the paper.
+
 ## The game
 
 | Requirement | Where it enters |

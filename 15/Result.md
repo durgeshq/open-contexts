@@ -1,8 +1,10 @@
 ## A cyclic test for transformation contextuality in dimensions two and higher
 
+**This proposed solution was generated entirely by AI.** OpenAI Codex developed the argument, wrote this account and produced the Lean proofs and Python checks. No independent human verification is claimed.
+
 Suppose we have two lists of transformations $T_{0,a}$ and $T_{1,a}$, each indexed by $a=0,1,2$. We are told that the averages of the two lists are equal. Apply one of the transformations to a fixed state and make one of two measurements.
 
-What would we like the measurements to tell us? The first should tell us $a$ in either case. The second should tell us $a$ for the second list and $a-1$ for the first, where the subtraction is modulo three. Thus the four answers we would like are
+We would like both measurements to tell us $a$, with one exception. On the first list we ask the second measurement for $a-1$ modulo three. Thus the required answers are
 
 $$
 \begin{array}{c|cc}
@@ -103,13 +105,13 @@ For the equality we used $|e^{2\mathrm{i}u}-1|=2|\sin u|$. For the inequalities,
 
 ### The role of the transformations
 
-It remains to check condition (ii). This condition concerns every violating table, so it would not suffice to show that the Fourier example has a classical model once the transformation identities are removed.
+It remains to check condition (ii). Notice the quantifier in the question. On deleting the transformation identities we must give a noncontextual model for **every** violating table. We can in fact do this for every table.
 
-Let $p(b\mid i,a,y)$ be **any** table of conditional probabilities. Take a classical register with $md$ possible values. Start it in a fixed state. For $T_{i,a}$ overwrite the register with $(i,a)$. On reading $(i,a)$, measurement $M_y$ returns $b$ with probability $p(b\mid i,a,y)$. The readouts are normalized, there is just one preparation, and the table is reproduced entry by entry.
+Let $p(b\mid i,a,y)$ be a table of conditional probabilities. Take a classical register with $md$ possible values. Start it in a fixed state. For $T_{i,a}$ overwrite the register with $(i,a)$. On reading $(i,a)$, measurement $M_y$ returns $b$ with probability $p(b\mid i,a,y)$. The readouts are normalized, there is just one preparation, and the table is reproduced entry by entry.
 
 Why could we not have used this model in the first place? Averaging over $a$ now writes a uniformly chosen pair from list $i$. One can read off $i$ with certainty, contradicting the required equality of the mixtures. This proves (ii) and completes the proof of Proposition 1.1.
 
-**Remark 3.1.** We have kept the lists in the question fixed when deleting the transformation identities. Suppose instead we make $T_{i,a}(\rho)$ a new preparation for each $(i,a)$ and require the $m$ averages of these preparations to remain equal. The same argument with the minimum of the errors applies to these new preparations. In that experiment the violating table is preparation contextual. This is a different requirement, and the distinction matters here.
+**Remark 3.1.** We have kept the lists in the question fixed when deleting the transformation identities. Suppose instead we make $T_{i,a}(\rho)$ a new preparation for each $(i,a)$ and require the $m$ averages of these preparations to remain equal. The same argument with the minimum of the errors applies to these new preparations. In that experiment the violating table is preparation contextual. The conclusion therefore depends on which identities one retains.
 
 ### Returning to the example
 

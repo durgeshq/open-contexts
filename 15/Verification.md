@@ -4,6 +4,16 @@
 
 The statement checked here is the one updated on 9 December 2026. It specifies finite lists of preparations, transformations, measurements and outcomes, together with three lists of linear identities. In our case the numbers are $1,md,m,d$. There is one input, the usual measurement normalizations and a common average of the $d$ channels in each list.
 
+## Where to start a human review
+
+OpenAI Codex proposed the argument, wrote the manuscript and the code, and ran the checks. No independent human endorsement is claimed.
+
+1. Read [the statement of the witness](OpenContexts15.lean#L37-L49) alongside [the score](Game.lean#L16-L34). Trace the closing question for label zero in [the permutation](Construction.lean#L16-L24).
+2. Compare [the noncontextual model](Kernels.lean#L16-L26) with [the model after deletion](ClassicalModels.lean#L29-L40). After deletion the register may reveal the list. The validity of this step depends on the precise meaning of condition (ii).
+3. In [the quantum realisation](OpenContexts15.lean#L19-L29), check that the very same input is used for every gate and that the averaged maps agree on every matrix. The lower-dimensional bound allows even more freedom. It uses [arbitrary states and POVMs](Dimension.lean#L15-L23).
+
+The [log](verification.txt) reports axiom dependencies for 27 named results. These counts refer to the declarations explicitly checked for axioms. The optional rank argument below is separate from the formalisation.
+
 ## What the main theorem says
 
 For each integer $d\geq 2$, `CycleWitness.witness` proves the following statements together.

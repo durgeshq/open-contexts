@@ -1,12 +1,14 @@
 # A parity-oblivious task for a single qubit
 
-A proposed solution to [OpenContexts Problem 45](https://www.open-contexts.com/problems/protocols-powered-by-transformation-contextuality), posed by Roberto Baldijão, Lorenzo Catani and Ricardo Faleiro.
+**This proposed solution was generated entirely by AI.** OpenAI Codex developed the argument, wrote this account and produced the Lean proofs and Python checks. No independent human verification is claimed.
 
-[Read the paper](OpenContexts45.pdf) · [Read it in Markdown](Result.md) · [Check the main theorem](OpenContexts45.lean)
+Roberto Baldijão, Lorenzo Catani and Ricardo Faleiro ask in [Problem 45](https://www.open-contexts.com/problems/protocols-powered-by-transformation-contextuality) whether the equivalence of Lillystone, Wallman and Emerson can be used to give a task in which a single stabilizer qubit outperforms every noncontextual model.
 
-Suppose Charlie is asked about $X$. If Bob applied the identity, the answer is the sign Alice was given for $X$. If Bob applied $X$ followed by a Hadamard, the answer is the opposite of the sign Alice was given for $Z$. Charlie receives the same question in both cases.
+[Summary](Summary.md) · [Read the paper](OpenContexts45.pdf) · [Read it in Markdown](Result.md) · [Check the main theorem](OpenContexts45.lean)
 
-We show how to arrange the other questions so that a single stabilizer qubit suffices to win every round. A noncontextual strategy, in any dimension, wins at most five times in six on average. The bound is attained.
+Suppose Charlie is asked about $X$. If Bob did nothing, Charlie should return the sign Alice was given for $X$. If Bob applied $X$ followed by a Hadamard, Charlie should return the opposite of the sign Alice was given for $Z$. How is Charlie to decide which answer to give?
+
+He simply measures $X$ on the qubit he receives. We show how to choose the other questions so that the same prescription works in every case. The best a noncontextual model can do, in any dimension, is $5/6$. We give an eight-state model attaining the bound.
 
 ## What the proof uses
 
@@ -37,4 +39,4 @@ python3 check.py --lp
 
 ## Attribution
 
-This construction uses the observation of [Lillystone, Wallman and Emerson](https://doi.org/10.1103/PhysRevLett.122.140405) about Pauli and Hadamard conjugation and the framework of [Spekkens](https://doi.org/10.1103/PhysRevA.71.052108). AI generated the candidate argument, exposition, Lean formalization and computational checks. The correspondence between the formal statement and the physical problem is open to human review.
+This construction uses the observation of [Lillystone, Wallman and Emerson](https://doi.org/10.1103/PhysRevLett.122.140405) about Pauli and Hadamard conjugation and the framework of [Spekkens](https://doi.org/10.1103/PhysRevA.71.052108).
