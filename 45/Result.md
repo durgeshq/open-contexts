@@ -8,13 +8,14 @@ Conjugating $X,Y,Z$ by a Pauli changes either two of their signs or none of them
 
 ### The task
 
-Alice is given an axis $i\in\{X,Y,Z\}$ and a sign $s\in\{+1,-1\}$. Bob is given a bit $f$ and a label $P\in\{I,X,Y,Z\}$. All four choices are uniform and independent. Alice passes one system to Bob who, in turn, passes it to Charlie. They share no randomness and pass no other information.
+Alice is given an axis $i\in\lbrace X,Y,Z\rbrace$ and a sign $s\in\lbrace +1,-1\rbrace$. Bob is given a bit $f$ and a label $P\in\lbrace I,X,Y,Z\rbrace$. All four choices are uniform and independent. Alice passes one system to Bob who, in turn, passes it to Charlie. They share no randomness and pass no other information.
 
 Write $\sigma_i$ for the Pauli on axis $i$. Let $a_i(P)$ be the sign given by $P\sigma_iP^\dagger=a_i(P)\sigma_i$. We have
 
 $$
 \begin{array}{c|rrr}
-P & X&Y&Z\\ \hline
+P & X&Y&Z\\
+\hline
 I &+&+&+\\
 X &+&-&-\\
 Y &-&+&-\\
@@ -22,11 +23,12 @@ Z &-&-&+
 \end{array}
 $$
 
-Put $r=s\,a_i(P)$. Each entry in the following table is a pair $(z,t)$. The referee gives Charlie just $z$. Charlie wins if he returns $t$. Let $\omega$ be his probability of winning, averaged over the 48 inputs.
+Put $r=s\thinspace{}a_i(P)$. Each entry in the following table is a pair $(z,t)$. The referee gives Charlie just $z$. Charlie wins if he returns $t$. Let $\omega$ be his probability of winning, averaged over the 48 inputs.
 
 $$
 \begin{array}{c|ccc}
- &i=X&i=Y&i=Z\\ \hline
+&i=X&i=Y&i=Z\\
+\hline
 f=0 &(X,r)&(Y,r)&(Z,r)\\
 f=1 &(Z,r)&(Y,-r)&(X,r)
 \end{array}
@@ -53,7 +55,7 @@ Bob's condition hides $f$ on averaging over $P$, even in the presence of an anci
 Alice prepares the eigenstate of $\sigma_i$ with eigenvalue $s$. Bob applies $P$ and, if $f=1$, follows it by $H$. Charlie measures $\sigma_z$. For each entry $(z,t)$ of the table,
 
 $$
-H^fP\,\frac{I+s\sigma_i}{2}\,P^\dagger(H^f)^\dagger=\frac{I+t\sigma_z}{2}.
+H^fP\thinspace{}\frac{I+s\sigma_i}{2}\thinspace{}P^\dagger(H^f)^\dagger=\frac{I+t\sigma_z}{2}.
 $$
 
 Thus Charlie always wins. Alice's average is $I/2$. Averaging over the Paulis fixes $I$ and annihilates $X,Y,Z$. Applied to the qubit of a joint state $R$, this gives $(I/2)\otimes\operatorname{Tr}_{\mathrm{qubit}}R$, unchanged by conjugation on the qubit by $H$. We have used only stabilizer states, Clifford unitaries and Pauli measurements.
@@ -82,21 +84,21 @@ $$
 **Averaging over Bob's inputs.** The individual kernels may differ. Put $g(v)=\min_P D_{0,P}(v)$. Then $D_{0,P}\geq g$ for every $P$, and $D_{1,Q}\geq 1-g$ for every $Q$. We can now use the common average at each $u$ to obtain
 
 $$
-\frac14\sum_{f,P}\int D_{f,P}(v)\,K_{f,P}(dv\mid u)
-\geq\int g(v)\,K(dv\mid u)+\int(1-g(v))\,K(dv\mid u)=1.
+\frac14\sum_{f,P}\int D_{f,P}(v)\thinspace{}K_{f,P}(dv\mid u)
+\geq\int g(v)\thinspace{}K(dv\mid u)+\int(1-g(v))\thinspace{}K(dv\mid u)=1.
 $$
 
 **Averaging over Alice's inputs.** Put
 
 $$
-L_{i,s}(u)=\tfrac14\sum_{f,P}\int e_{i,s,f,P}(v)\,K_{f,P}(dv\mid u).
+L_{i,s}(u)=\tfrac14\sum_{f,P}\int e_{i,s,f,P}(v)\thinspace{}K_{f,P}(dv\mid u).
 $$
 
 We have just shown that $\sum_i L_{i,s_i}(u)\geq 1$ for every choice of signs. Taking $m_i(u)=\min_s L_{i,s}(u)$ gives $\sum_i m_i(u)\geq 1$. We still have to average over the three axes and the two values of $f$. Hence
 
 $$
-6(1-\omega)=\sum_i\tfrac12\sum_s\int L_{i,s}(u)\,\mu_{i,s}(du)
-\geq\sum_i\int m_i(u)\,\mu(du)\geq 1.
+6(1-\omega)=\sum_i\tfrac12\sum_s\int L_{i,s}(u)\thinspace{}\mu_{i,s}(du)
+\geq\sum_i\int m_i(u)\thinspace{}\mu(du)\geq 1.
 $$
 
 Thus $\omega\leq 5/6$. The three signs in Lemma 3.1 index possible inputs to Alice. We have made no assumption that a hidden state assigns values to all three observables.

@@ -18,7 +18,7 @@ The first measurement is asked for the label $a$. The second is also asked for $
 | Best noncontextual model | $3/4$ |
 | Our qutrit construction | $(4+2\sqrt{3})/9$, about $0.829345$ |
 
-For $d$ outcomes we use $m=\max\{2,\lceil d/2\rceil\}$ lists. A $k$-dimensional system succeeds with probability at most $k/d$. We choose $m$ so that when $k<d$ this bound is at most the noncontextual bound. The [Fourier construction](Result.md#a-quantum-realization) gives a strict violation in dimension $d$.
+For $d$ outcomes we use $m=\max\lbrace 2,\lceil d/2\rceil\rbrace$ lists. A $k$-dimensional system succeeds with probability at most $k/d$. We choose $m$ so that when $k\lt d$ this bound is at most the noncontextual bound. The [Fourier construction](Result.md#a-quantum-realization) gives a strict violation in dimension $d$.
 
 ## What is deleted in condition (ii)?
 

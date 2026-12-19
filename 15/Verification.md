@@ -31,7 +31,7 @@ The pointwise argument in [Cycle.lean](Cycle.lean) holds for *every* tuple of la
 The definition [InQ](Channels.lean#L50-L66) uses one density matrix, a channel for each $(i,a)$ and a measurement for each $y$. It requires equality of the averages as maps on every matrix. The [channel definition](Channels.lean#L16-L46) asks for complex linearity, trace preservation and positivity on every finite matrix amplification. Unitary conjugations satisfy all these conditions.
 
 - [Dimension.lean](Dimension.lean) proves the bound for arbitrary mixed states and positive operator-valued measurements. Each requested outcome occurs once in a block of $d$ tests. Since $\rho_a\leq I$, summing the traces gives at most $k$. [quantum_bound](Channels.lean#L79-L94) applies this to any table in the $k$-dimensional quantum set.
-- [Advantage.lean](Advantage.lean) proves that $k/d\leq 1-1/(2m)$ for every $k<d$. For even $d\geq4$ and $k=d-1$ there is equality between these two upper bounds. This suffices since a violation is strict.
+- [Advantage.lean](Advantage.lean) proves that $k/d\leq 1-1/(2m)$ for every $k\lt d$. For even $d\geq4$ and $k=d-1$ there is equality between these two upper bounds. This suffices since a violation is strict.
 - [Waves.lean](Waves.lean) checks the input, unitaries, measurements, averaged channel and Born probabilities. [Phase.lean](Phase.lean) evaluates the geometric sum. [Construction.lean](Construction.lean) checks the parameter on both questions, including label zero on the closing comparison.
 - [solution](OpenContexts15.lean#L75-L88) combines the sharp classical bound, the existence of a violating quantum table, the exclusion of smaller dimensions and the model after deletion. [OneDimension.lean](OneDimension.lean) treats the remaining case by reducing states and channels to their unique scalar values. A linear identity is preserved on taking the real part of the trace.
 
@@ -49,7 +49,7 @@ Write $j$ for a computational coordinate. Use the phases
 
 $$
 \exp\left(\frac{2\pi\mathrm{i}j}{d}\left(a+c+\frac{u}{m}\right)
-          +\mathrm{i}\epsilon u j^2\right)
++\mathrm{i}\epsilon u j^2\right)
 $$
 
 with $u=i$ for the transformations and $u=y+\delta$ for the tests, replacing $a$ with the outcome $b$ for the latter. The original construction has $\epsilon=0$ and $\delta=1/2$. For each fixed $u$, the vectors still form a Fourier basis translated by a common diagonal unitary. The channel averages are unchanged.
@@ -60,7 +60,7 @@ At $\delta=0$ the probability matrix is the Gram matrix of the rank-one projecto
 
 $$
 z_{j\ell}=\exp\left(\frac{2\pi\mathrm{i}(j-\ell)}{dm}
-                    +\mathrm{i}\epsilon(j^2-\ell^2)\right).
++\mathrm{i}\epsilon(j^2-\ell^2)\right).
 $$
 
 For a fixed residue $r$ between $1$ and $d-1$, the signed difference $j-\ell$ is either $r$ or $r-d$. The values of $(j-\ell)(j+\ell)$ are distinct within each group, and the two groups have opposite signs. Hence any pair of nodes agrees only for an isolated set of values of $\epsilon$. Choose $\epsilon$ arbitrarily small avoiding all such coincidences. Each nonzero diagonal then has rank $m$ by the Vandermonde determinant, since $m\leq d$.

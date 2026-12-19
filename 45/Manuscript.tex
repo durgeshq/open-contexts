@@ -4,6 +4,8 @@
 \usepackage{newtxtext}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage{newtxmath}
+\providecommand{\lt}{<}
+\providecommand{\gt}{>}
 \usepackage{microtype,xcolor}
 \definecolor{ink}{HTML}{192836}
 \definecolor{accent}{HTML}{0A5755}
@@ -54,22 +56,24 @@ Conjugating $X,Y,Z$ by a Pauli changes either two of their signs or none of them
 \pdfbookmark[1]{The task}{sec9}
 \sect{1\quad The task}
 
-Alice is given an axis $i\in\{X,Y,Z\}$ and a sign $s\in\{+1,-1\}$. Bob is given a bit $f$ and a label $P\in\{I,X,Y,Z\}$. All four choices are uniform and independent. Alice passes one system to Bob who, in turn, passes it to Charlie. They share no randomness and pass no other information.
+Alice is given an axis $i\in\lbrace X,Y,Z\rbrace$ and a sign $s\in\lbrace +1,-1\rbrace$. Bob is given a bit $f$ and a label $P\in\lbrace I,X,Y,Z\rbrace$. All four choices are uniform and independent. Alice passes one system to Bob who, in turn, passes it to Charlie. They share no randomness and pass no other information.
 
 Write $\sigma_i$ for the Pauli on axis $i$. Let $a_i(P)$ be the sign given by $P\sigma_iP^\dagger=a_i(P)\sigma_i$. We have
 \[
 \begin{array}{c|rrr}
-P & X&Y&Z\\ \hline
+P & X&Y&Z\\
+\hline
 I &+&+&+\\
 X &+&-&-\\
 Y &-&+&-\\
 Z &-&-&+
 \end{array}
 \]
-Put $r=s\,a_i(P)$. Each entry in the following table is a pair $(z,t)$. The referee gives Charlie just $z$. Charlie wins if he returns $t$. Let $\omega$ be his probability of winning, averaged over the 48 inputs.
+Put $r=s\thinspace{}a_i(P)$. Each entry in the following table is a pair $(z,t)$. The referee gives Charlie just $z$. Charlie wins if he returns $t$. Let $\omega$ be his probability of winning, averaged over the 48 inputs.
 \[
 \begin{array}{c|ccc}
- &i=X&i=Y&i=Z\\ \hline
+&i=X&i=Y&i=Z\\
+\hline
 f=0 &(X,r)&(Y,r)&(Z,r)\\
 f=1 &(Z,r)&(Y,-r)&(X,r)
 \end{array}
@@ -89,16 +93,16 @@ Here $\simeq$ denotes operational equivalence. Write $B_i$ for the average of Al
 Bob's condition hides $f$ on averaging over $P$, even in the presence of an ancilla.
 
 \clearpage
-\pdfbookmark[1]{A single qubit suffices}{sec47}
+\pdfbookmark[1]{A single qubit suffices}{sec49}
 \sect{2\quad A single qubit suffices}
 
 Alice prepares the eigenstate of $\sigma_i$ with eigenvalue $s$. Bob applies $P$ and, if $f=1$, follows it by $H$. Charlie measures $\sigma_z$. For each entry $(z,t)$ of the table,
 \[
-H^fP\,\frac{I+s\sigma_i}{2}\,P^\dagger(H^f)^\dagger=\frac{I+t\sigma_z}{2}.
+H^fP\thinspace{}\frac{I+s\sigma_i}{2}\thinspace{}P^\dagger(H^f)^\dagger=\frac{I+t\sigma_z}{2}.
 \]
 Thus Charlie always wins. Alice's average is $I/2$. Averaging over the Paulis fixes $I$ and annihilates $X,Y,Z$. Applied to the qubit of a joint state $R$, this gives $(I/2)\otimes\operatorname{Tr}_{\mathrm{qubit}}R$, unchanged by conjugation on the qubit by $H$. We have used only stabilizer states, Clifford unitaries and Pauli measurements.
 
-\pdfbookmark[1]{The noncontextual bound}{sec56}
+\pdfbookmark[1]{The noncontextual bound}{sec58}
 \sect{3\quad The noncontextual bound}
 
 Let $u$ and $v$ be the hidden states before and after Bob acts in a generalized-noncontextual model. Write $\mu_{i,s}$ for Alice's probability law and $K_{f,P}$ for Bob's transition kernel. Since randomization is represented by taking mixtures, the two operational equivalences give
@@ -118,22 +122,22 @@ D_{0,P}(v)+D_{1,Q}(v)\geq 1 \qquad\text{for all } P,Q.
 \]
 \textbf{Averaging over Bob's inputs.} The individual kernels may differ. Put $g(v)=\min_P D_{0,P}(v)$. Then $D_{0,P}\geq g$ for every $P$, and $D_{1,Q}\geq 1-g$ for every $Q$. We can now use the common average at each $u$ to obtain
 \[
-\frac14\sum_{f,P}\int D_{f,P}(v)\,K_{f,P}(dv\mid u)
-\geq\int g(v)\,K(dv\mid u)+\int(1-g(v))\,K(dv\mid u)=1.
+\frac14\sum_{f,P}\int D_{f,P}(v)\thinspace{}K_{f,P}(dv\mid u)
+\geq\int g(v)\thinspace{}K(dv\mid u)+\int(1-g(v))\thinspace{}K(dv\mid u)=1.
 \]
 \textbf{Averaging over Alice's inputs.} Put
 \[
-L_{i,s}(u)=\tfrac14\sum_{f,P}\int e_{i,s,f,P}(v)\,K_{f,P}(dv\mid u).
+L_{i,s}(u)=\tfrac14\sum_{f,P}\int e_{i,s,f,P}(v)\thinspace{}K_{f,P}(dv\mid u).
 \]
 We have just shown that $\sum_i L_{i,s_i}(u)\geq 1$ for every choice of signs. Taking $m_i(u)=\min_s L_{i,s}(u)$ gives $\sum_i m_i(u)\geq 1$. We still have to average over the three axes and the two values of $f$. Hence
 \[
-6(1-\omega)=\sum_i\tfrac12\sum_s\int L_{i,s}(u)\,\mu_{i,s}(du)
-\geq\sum_i\int m_i(u)\,\mu(du)\geq 1.
+6(1-\omega)=\sum_i\tfrac12\sum_s\int L_{i,s}(u)\thinspace{}\mu_{i,s}(du)
+\geq\sum_i\int m_i(u)\thinspace{}\mu(du)\geq 1.
 \]
 Thus $\omega\leq 5/6$. The three signs in Lemma 3.1 index possible inputs to Alice. We have made no assumption that a hidden state assigns values to all three observables.
 
 \clearpage
-\pdfbookmark[1]{Attaining the bound}{sec91}
+\pdfbookmark[1]{Attaining the bound}{sec93}
 \sect{4\quad Attaining the bound}
 
 Alice sends a triple $u$ of signs, setting $u_i=s$ and choosing the other two signs by tossing two fair coins. Averaging over $s$ makes the triple uniform for every axis.
@@ -146,26 +150,26 @@ Why the last negation? For a fixed input triple the four Pauli rows give precise
 
 If we omit this last negation, Charlie always wins. The two averages then have disjoint supports for each input triple. This is where the condition on Bob enters.
 
-\pdfbookmark[1]{Why impose the condition on Alice?}{sec104}
+\pdfbookmark[1]{Why impose the condition on Alice?}{sec106}
 \sect{5\quad Why impose the condition on Alice?}
 
 Without it Alice could send $(i,s)$ itself. Bob could then pick a triple uniformly from the four having the required sign at the requested position. For fixed $(i,s)$ and $f$, exactly two Paulis require each sign. Averaging over $P$ therefore gives the uniform distribution on all eight triples for either bit. Charlie would always win and Bob would still satisfy his condition.
 
-\pdfbookmark[1]{A remark on Charlie's question}{sec109}
+\pdfbookmark[1]{A remark on Charlie's question}{sec111}
 \sect{6\quad A remark on Charlie's question}
 
 Does the referee give away Bob's bit? Each question has probability $1/3$ for either bit. Given $z$ and $f$ there is a unique possible input axis $i$. The sign and the Pauli are still uniform and independent. Averaging over the sign gives the same preparation for all $i$, and averaging over the Pauli gives the same transformation for either bit. Thus even the system together with the question gives Charlie no information about $f$.
 
 We may equally well give Bob three independent fair bits. Use the first two to label $P$ and the parity of all three for $f$. Each pair $(f,P)$ occurs exactly once.
 
-\pdfbookmark[1]{Verification}{sec116}
+\pdfbookmark[1]{Verification}{sec118}
 \sect{Verification}
 
 In the \href{https://github.com/durgeshq/open-contexts/tree/main/45}{Lean proof}, \texttt{ParityGame.solution} uses the same distribution of questions for the qubit and for the stochastic models. The theorem \texttt{operational\_supremum} explains why any additional operational identities leave the optimum unchanged provided the eight-state register is still allowed.
 
 The passage from operational equivalence to equality of the corresponding mixtures of measures and kernels is the noncontextuality assumption. The formal proof starts with these conditional laws. All minima used in the proof are over finite sets of bounded measurable functions. In particular, the integrals exist even when the spaces of hidden states are infinite.
 
-\pdfbookmark[1]{Acknowledgements}{sec123}
+\pdfbookmark[1]{Acknowledgements}{sec125}
 \sect{Acknowledgements}
 
 The question is due to \href{https://www.open-contexts.com/contribution/45}{Roberto Baldijão, Lorenzo Catani and Ricardo Faleiro}. We use \href{https://doi.org/10.1103/PhysRevA.71.052108}{Spekkens' definition of noncontextuality} and the observation of \href{https://doi.org/10.1103/PhysRevLett.122.140405}{Lillystone, Wallman and Emerson}.

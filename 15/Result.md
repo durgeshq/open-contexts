@@ -8,7 +8,8 @@ We would like both measurements to return the label $a$, with one exception. On 
 
 $$
 \begin{array}{c|cc}
-& T_{0,a}&T_{1,a}\\ \hline
+& T_{0,a}&T_{1,a}\\
+\hline
 M_0&a&a\\
 M_1&a-1&a
 \end{array}
@@ -18,10 +19,10 @@ A qutrit gives the correct answer with probability $(4+2\sqrt{3})/9$. A qubit ca
 
 ### The general case
 
-Fix $d\geq 2$ and put $m=\max\{2,\lceil d/2\rceil\}$. We use one preparation, $md$ transformations $T_{i,a}$ and $m$ measurements $M_y$ with $d$ outcomes each. Here $0\leq i,y<m$ and $a\in\mathbb Z_d$. Apart from normalization, the only identities we impose are
+Fix $d\geq 2$ and put $m=\max\lbrace 2,\lceil d/2\rceil\rbrace$. We use one preparation, $md$ transformations $T_{i,a}$ and $m$ measurements $M_y$ with $d$ outcomes each. Here $0\leq i,y\lt m$ and $a\in\mathbb Z_d$. Apart from normalization, the only identities we impose are
 
 $$
-\frac1d\sum_a T_{i,a}=\frac1d\sum_a T_{0,a} \qquad (0\leq i<m).
+\frac1d\sum_a T_{i,a}=\frac1d\sum_a T_{0,a} \qquad (0\leq i\lt m).
 $$
 
 For $T_{i,a}$ ask either $M_i$ or $M_{i-1}$, with subscripts taken modulo $m$. Ask for $a$ in both cases, except that for $T_{0,a}$ and $M_{m-1}$ we ask for $a-1$ modulo $d$. Let $W$ be the average probability of success on these $2md$ equally likely tests.
@@ -30,7 +31,7 @@ For $T_{i,a}$ ask either $M_i$ or $M_{i-1}$, with subscripts taken modulo $m$. A
 
 **Proof.** Let $\mu_{i,a}$ be the law of the hidden state after applying $T_{i,a}$. In a noncontextual model the identities hold for the stochastic maps. Applying them to the same input law gives $\frac1d\sum_a\mu_{i,a}=\mu$, independent of $i$.
 
-Fix an outgoing state $v$ and choose one label $a_i$ from each list. For $0\leq y<m-1$, measurement $M_y$ is asked for both $a_y$ and $a_{y+1}$. The last measurement is asked for $a_{m-1}$ and $a_0-1$. Agreement everywhere would give
+Fix an outgoing state $v$ and choose one label $a_i$ from each list. For $0\leq y\lt m-1$, measurement $M_y$ is asked for both $a_y$ and $a_{y+1}$. The last measurement is asked for $a_{m-1}$ and $a_0-1$. Agreement everywhere would give
 
 $$
 a_0=a_1=\cdots=a_{m-1}=a_0-1.
@@ -41,8 +42,8 @@ This is impossible. On a measurement with two distinct requested answers the pro
 Write $L_{i,a}(v)$ for the sum of the errors on the two questions about $T_{i,a}$. As we may choose each $a_i$ separately, $\sum_i\min_a L_{i,a}(v)\geq 1$. Integrating gives
 
 $$
-2m(1-W)=\sum_i\frac1d\sum_a\int L_{i,a}\,d\mu_{i,a}
-\ \geq\ \int\sum_i\min_a L_{i,a}\,d\mu\ \geq\ 1.
+2m(1-W)=\sum_i\frac1d\sum_a\int L_{i,a}\thinspace{}d\mu_{i,a}
+\ \geq\ \int\sum_i\min_a L_{i,a}\thinspace{}d\mu\ \geq\ 1.
 $$
 
 The bound is attained. Let $T_{i,a}$ write $a$ on a classical register and let every measurement read it. Averaging over any list writes a uniform label. Only the comparison of $T_{0,a}$ with $M_{m-1}$ fails.
@@ -58,7 +59,7 @@ $$
 
 Indeed, in an eigenbasis of $\rho_a$ each diagonal entry of $E_{\sigma(a)}$ is nonnegative and is multiplied by an eigenvalue of $\rho_a$ lying between zero and one.
 
-Averaging gives $W\leq k/d$. We chose $m$ so that $d\leq 2m$. Thus for $k<d$ we have $k/d\leq 1-1/d\leq 1-1/(2m)$. Notice that we have not used the transformation identities in this argument.
+Averaging gives $W\leq k/d$. We chose $m$ so that $d\leq 2m$. Thus for $k\lt d$ we have $k/d\leq 1-1/d\leq 1-1/(2m)$. Notice that we have not used the transformation identities in this argument.
 
 **The construction.** For $t\in\mathbb R$ put
 
@@ -72,7 +73,7 @@ We go from $|F_a\rangle$ to $|F_{a+1}\rangle$ in $m$ equal steps in the paramete
 Start with $|F_0\rangle$. For $T_{i,a}$ use conjugation by $U_{a+c+i/m}$. This gives $|F_{a+c+i/m}\rangle$. For $M_y$ use the orthonormal basis
 
 $$
-\left\{|F_{b+c+(y+1/2)/m}\rangle\ \middle|\ b\in\mathbb Z_d\right\}.
+\left\lbrace |F_{b+c+(y+1/2)/m}\rangle\ \middle|\ b\in\mathbb Z_d\right\rbrace.
 $$
 
 Indeed, for fixed $y$ we have applied the same diagonal unitary to all the vectors of the Fourier basis.
@@ -80,7 +81,7 @@ Indeed, for fixed $y$ we have applied the same diagonal unitary to all the vecto
 **Checking the identities.** Apply the average of list $i$ to an arbitrary matrix $A$. Its $(j,k)$ entry becomes
 
 $$
-A_{jk}\,e^{2\pi\mathrm{i}(j-k)(c+i/m)/d}
+A_{jk}\thinspace{}e^{2\pi\mathrm{i}(j-k)(c+i/m)/d}
 \frac1d\sum_{a=0}^{d-1}e^{2\pi\mathrm{i}(j-k)a/d}.
 $$
 
@@ -98,10 +99,10 @@ $$
 W=\left|\frac1d\sum_{j=0}^{d-1}e^{2\mathrm{i}jx/d}\right|^2
 =\left(\frac{\sin x}{d\sin(x/d)}\right)^2
 \geq\left(\frac{\sin x}{x}\right)^2
-\geq 1-\frac{x^2}{3} > 1-\frac1{2m}.
+\geq 1-\frac{x^2}{3} \gt  1-\frac1{2m}.
 $$
 
-For the equality we used $|e^{2\mathrm{i}u}-1|=2|\sin u|$. As $0<x\leq\pi/4$, we have $0<d\sin(x/d)\leq x$ and $\sin x/x\geq 1-x^2/6>0$. Squaring the latter bound gives at least $1-x^2/3$. Finally $x^2/3<1/(2m)$ since $\pi^2<12\leq 6m$. This proves condition (i).
+For the equality we used $|e^{2\mathrm{i}u}-1|=2|\sin u|$. As $0\lt x\leq\pi/4$, we have $0\lt d\sin(x/d)\leq x$ and $\sin x/x\geq 1-x^2/6\gt 0$. Squaring the latter bound gives at least $1-x^2/3$. Finally $x^2/3\lt 1/(2m)$ since $\pi^2\lt 12\leq 6m$. This proves condition (i).
 
 ### The role of the transformations
 
@@ -124,7 +125,7 @@ $$
 For example, on $T_{0,0}$ the required outcome of $M_1$ is $2$. Thus in all four cases the two parameters differ by $1/4$ up to sign and modulo three. Substitution gives
 
 $$
-\frac23 < \frac34 <
+\frac23 \lt \frac34 \lt
 \left(\frac{\sin(\pi/4)}{3\sin(\pi/12)}\right)^2
 =\frac{4+2\sqrt3}{9}\simeq 0.829345 .
 $$
