@@ -1,0 +1,59 @@
+OpenContexts 15    |    19 December 2026
+
+Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Local build with dependencies already cached, warnings treated as errors.
+Build completed successfully (5990 jobs).
+
+'CycleWitness.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.cyclic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.nc_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.dimension_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.Fourier.amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.Fourier.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.writer_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.propagated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.observed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.Fourier.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.Fourier.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.Fourier.unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.Fourier.input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.Fourier.measurement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.Fourier.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.Fourier.dephasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.common_channel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.stochastic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.successes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.quantum_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleWitness.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All ten sequential kernel replays completed with exit code 0.
+replaying Cycle
+replaying Advantage
+replaying Dimension
+replaying Game
+replaying Kernels
+replaying ClassicalModels
+replaying Phase
+replaying Waves
+replaying Construction
+replaying OpenContexts15
+
+Independent finite checks using Python and NumPy
+ d   m    (d-1)/d        NC          W
+ 2   2   0.5000000   0.7500000   0.8535534
+ 3   2   0.6666667   0.7500000   0.8293446
+ 4   2   0.7500000   0.7500000   0.8210669
+ 5   3   0.8000000   0.8333333   0.9152313
+ 6   3   0.8333333   0.8333333   0.9142090
+ 7   4   0.8571429   0.8750000   0.9506381
+ 8   4   0.8750000   0.8750000   0.9504043
+16   8   0.9375000   0.9375000   0.9872644
+32  16   0.9687500   0.9687500   0.9967945
+All scored entries, dephasing, writer and deletion checked for d = 2 to 32.
+Exhaustive label search and perturbed ranks checked for d = 2 to 8.
