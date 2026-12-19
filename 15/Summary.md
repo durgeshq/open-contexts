@@ -2,15 +2,15 @@
 
 This proposed solution to Problem 15 is entirely AI-generated.
 
-We give, for each $d\geq 2$, a noncontextuality inequality which can be violated in dimension $d$ and in no smaller dimension. In dimension one a single classical state suffices.
+We give, for each $d\geq 2$, a noncontextuality inequality which can be violated in dimension $d$ and in no smaller dimension. In dimension one, a single classical state suffices.
 
-For example, our inequality for $d=3$ is $W\leq 3/4$, $W$ being the probability of success. A qubit in fact satisfies the stronger inequality $W\leq 2/3$, whereas our qutrit gives $W=(4+2\sqrt{3})/9$.
+For example, our inequality for $d=3$ is $W\leq 3/4$, $W$ being the probability of success. A qubit, in fact, satisfies the stronger inequality $W\leq 2/3$, whereas our qutrit gives $W=(4+2\sqrt{3})/9$.
 
-In condition (ii) we retain the single preparation and the given effects. Our examples fail the stronger requirement in Remark 3.1.
+In verifying condition (ii) we retain our one preparation and the given effects. Our examples fail the stronger requirement discussed in Remark 3.1.
 
 ### Methods
 
-Consider two collections of transformations $T_{0,a}$ and $T_{1,a}$ ($a=0,1,2$) having the same average. On applying $T_{0,a}$ we would like the measurements $M_0$ and $M_1$ to give $a$ and $a-1$, respectively (modulo three). On applying $T_{1,a}$ we would like both to give $a$.
+Consider the two collections of transformations $T_{0,a}$ and $T_{1,a}$ ($a=0,1,2$) having the same average. On applying $T_{0,a}$ we would like the measurements $M_0$ and $M_1$ to give $a$ and $a-1$, respectively (modulo three). On applying $T_{1,a}$ we would like both to give $a$.
 
 Notice that for $T_{0,a}$ and $T_{1,b}$ the required answers agree for $M_0$ precisely when $a=b$ and for $M_1$ precisely when $a-1=b$.
 
@@ -20,7 +20,7 @@ $$
 \frac1d\sum_a T_{i,a}=\frac1d\sum_a T_{0,a}.
 $$
 
-The measurements associated with $T_{i,a}$ are $M_i$ and $M_{i-1}$ (subscripts taken modulo $m$). Both are to give $a$ except that $M_{m-1}$ on $T_{0,a}$ is to give $a-1$ modulo $d$. The $2md$ tests are equally likely. Choosing one label $a_i$ from each collection, agreement would force
+The measurements associated with $T_{i,a}$ are $M_i$ and $M_{i-1}$ (subscripts taken modulo $m$). Both are to give $a$ except that $M_{m-1}$ on $T_{0,a}$ is to give $a-1$ modulo $d$. The $2md$ tests are equally likely. If we choose one label $a_i$ from each collection, agreement would force
 
 $$
 a_0=a_1=\cdots=a_{m-1}=a_0-1.
